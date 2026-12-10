@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0b0a09">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="icon-180.png">
+<title>پنل MRB</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0a09;--bg2:#13110e;--card:#1a1714;--line:#2f2a23;--ink:#f3ece0;--mut:#a89f90;--gold:#d4a85a;--gold2:#f0d08c;--grn:#3ccf86;--bad:#ff6b5e;--blu:#5aa9ff;--pur:#b48cff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Vazirmatn,Tahoma,sans-serif;font-size:15px}
+body{padding:0 0 calc(84px + env(safe-area-inset-bottom))}
+button,input,select,textarea{font:inherit;color:inherit}
+.wrap{max-width:760px;margin:0 auto;padding:14px 14px 20px}
+header{position:sticky;top:0;z-index:5;background:linear-gradient(var(--bg) 70%,transparent);padding:calc(10px + env(safe-area-inset-top)) 14px 8px;display:flex;align-items:center;gap:10px;max-width:760px;margin:0 auto}
+.logo{font-weight:900;font-size:22px;background:linear-gradient(90deg,var(--gold2),var(--gold));-webkit-background-clip:text;color:transparent;letter-spacing:.5px}
+.sub{color:var(--mut);font-size:13px}
+.sp{flex:1}
+.ib{background:var(--card);border:1px solid var(--line);border-radius:12px;width:40px;height:40px;display:grid;place-items:center;font-size:18px;cursor:pointer}
+h2{font-size:17px;margin:22px 2px 10px;font-weight:800}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.k{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px}
+.k .l{color:var(--mut);font-size:12.5px}.k .v{font-size:22px;font-weight:900;margin-top:4px}.k .d{font-size:12px;margin-top:2px}
+.k.hero{grid-column:1/-1;background:radial-gradient(120% 140% at 100% 0,#3a2c14 0,var(--card) 60%);display:flex;align-items:center;gap:16px}
+.ring{width:92px;height:92px;flex:none}
+.up{color:var(--grn)}.down{color:var(--bad)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px}
+.bars{display:flex;align-items:flex-end;gap:8px;height:130px;padding-top:8px}
+.bars div{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end}
+.bars i{display:block;width:100%;border-radius:8px 8px 3px 3px;background:linear-gradient(var(--gold2),var(--gold));min-height:3px}
+.bars span{font-size:11px;color:var(--mut)}.bars b{font-size:10.5px;color:var(--gold2);font-weight:600}
+.fun{display:grid;gap:8px}.fun div{display:grid;grid-template-columns:92px 1fr 34px;align-items:center;gap:8px;font-size:13px}
+.fun i{height:14px;border-radius:7px;display:block}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 6px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid var(--line);background:var(--bg2);border-radius:999px;padding:7px 14px;font-size:13.5px;cursor:pointer;white-space:nowrap}
+.chip.on{background:var(--gold);color:#16120b;border-color:var(--gold);font-weight:800}
+.srch{width:100%;background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px;outline:none}
+.c{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:13px 14px;margin-bottom:10px;cursor:pointer;position:relative}
+.c .top{display:flex;align-items:center;gap:10px}
+.av{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-weight:900;flex:none;color:#16120b}
+.nm{font-weight:800}.ig{color:var(--mut);font-size:12.5px;direction:ltr;text-align:right}
+.pill{font-size:12px;border-radius:999px;padding:3px 10px;font-weight:700;white-space:nowrap}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:9px;font-size:13px;color:var(--mut)}
+.row b{color:var(--ink)}
+.qs{display:flex;gap:6px;margin-top:10px}.qs button{flex:1;border:1px solid var(--line);background:var(--bg2);border-radius:10px;padding:7px 0;font-size:12.5px;cursor:pointer}
+.empty{text-align:center;color:var(--mut);padding:40px 10px}
+.btn{background:var(--gold);color:#16120b;border:0;border-radius:14px;padding:12px 18px;font-weight:800;cursor:pointer}
+.btn.alt{background:var(--bg2);color:var(--ink);border:1px solid var(--line)}
+.btn.bad{background:#3a1714;color:var(--bad);border:1px solid #5a2520}
+.fab{position:fixed;left:18px;bottom:calc(92px + env(safe-area-inset-bottom));width:58px;height:58px;border-radius:50%;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#16120b;font-size:30px;border:0;box-shadow:0 10px 30px #000a;z-index:6;cursor:pointer}
+nav{position:fixed;bottom:0;left:0;right:0;z-index:7;background:#0f0d0bf2;backdrop-filter:blur(14px);border-top:1px solid var(--line);display:flex;padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+nav button{flex:1;background:none;border:0;color:var(--mut);padding:6px 0;font-size:11.5px;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;position:relative}
+nav button i{font-style:normal;font-size:21px}nav button.on{color:var(--gold2)}
+nav .bd{position:absolute;top:2px;left:calc(50% - 20px);background:var(--bad);color:#fff;border-radius:9px;font-size:10px;padding:0 5px;min-width:16px}
+.sheet{position:fixed;inset:0;z-index:20;background:#000b;display:none;align-items:flex-end;justify-content:center}
+.sheet.on{display:flex}
+.sh{background:var(--bg2);width:100%;max-width:760px;max-height:92vh;overflow:auto;border-radius:24px 24px 0 0;padding:18px 16px calc(20px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+.sh h3{margin:0 0 12px;font-size:18px}
+.f{display:grid;gap:5px;margin-bottom:11px}.f label{font-size:12.5px;color:var(--mut)}
+.f input,.f select,.f textarea{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 12px;outline:none;width:100%}
+.f input:focus,.f select:focus,.f textarea:focus{border-color:var(--gold)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.seg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.seg button{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:9px 0;font-size:12.5px;cursor:pointer}
+.log{font-size:12.5px;color:var(--mut);border-right:2px solid var(--line);padding-right:10px;display:grid;gap:4px}
+.toast{width:max-content;max-width:88vw;text-align:center;position:fixed;top:calc(16px + env(safe-area-inset-top));left:50%;transform:translateX(-50%) translateY(-120px);background:var(--ink);color:#16120b;border-radius:14px;padding:10px 18px;font-weight:800;z-index:30;transition:.3s}
+.toast.on{transform:translateX(-50%) translateY(0)}
+#lock{position:fixed;inset:0;z-index:40;background:radial-gradient(90% 60% at 50% 0,#2a2113,var(--bg));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:20px}
+#lock .logo{font-size:40px}
+.dots{display:flex;gap:14px;direction:ltr}.dots i{width:16px;height:16px;border-radius:50%;border:2px solid var(--gold)}.dots i.on{background:var(--gold)}
+.pad{display:grid;grid-template-columns:repeat(3,76px);gap:12px;direction:ltr}.pad button{height:76px;border-radius:50%;border:1px solid var(--line);background:var(--card);font-size:26px;font-weight:600;cursor:pointer}
+.shake{animation:sh .4s}@keyframes sh{20%,60%{transform:translateX(-10px)}40%,80%{transform:translateX(10px)}}
+.fu{display:flex;align-items:center;gap:10px}
+.tag{font-size:11.5px;border-radius:8px;padding:2px 8px;background:#2a241c;color:var(--gold2)}
+.lst{display:grid;gap:8px}.lst div{display:flex;justify-content:space-between;font-size:13.5px}.lst span{color:var(--mut)}
+.note{font-size:12.5px;color:var(--mut);line-height:1.8}
+</style></head><body>
+<div id="lock"><div class="logo">MRB</div><div class="sub" id="lockT">رمز ۴ رقمی پنل رو وارد کن</div><div class="dots" id="dots"><i></i><i></i><i></i><i></i></div>
+<div class="pad" id="pad"></div></div>
+
+<header><div><div class="logo">MRB Panel</div><div class="sub" id="today"></div></div><div class="sp"></div>
+<button class="ib" id="lockB" title="قفل">🔒</button></header>
+<div class="wrap" id="main"></div>
+<button class="fab" id="fab">+</button>
+<nav id="nav">
+<button data-t="dash" class="on"><i>📊</i>داشبورد</button>
+<button data-t="list"><i>👥</i>مشتری‌ها</button>
+<button data-t="fol"><i>⏰</i>پیگیری<span class="bd" id="fbd" hidden></span></button>
+<button data-t="set"><i>⚙️</i>تنظیمات</button>
+</nav>
+<div class="sheet" id="sheet"><div class="sh" id="sh"></div></div>
+<div class="toast" id="toast"></div>
+<input type="file" id="imp" accept=".json,application/json" hidden>
+<script>
+const $=s=>document.querySelector(s);
+const KEY='mrb_admin_v1',PINK='mrb_admin_pin';
+const PK=[["start","MRB Start · استارت",7000000],["pro","MRB Pro · پرو",10000000],["premium","MRB Premium · پریمیوم",15000000],
+["rstart","Remote Start",5250000],["rpro","Remote Pro",7500000],["rpremium","Remote Premium",11250000],
+["monthly","اشتراک ماهانه",8000000],["s3start","Season Start (۳ ماهه)",17000000],["s3pro","Season Pro (۳ ماهه)",24000000],["s3premium","Season Premium (۳ ماهه)",36000000],
+["j6start","Journey Start (۶ ماهه)",25000000],["j6pro","Journey Pro (۶ ماهه)",36000000],["j6premium","Journey Premium (۶ ماهه)",54000000],
+["trial","پکیج آزمایشی",2500000],["occ","پکیج مناسبتی",4000000],["launch","پکیج افتتاحیه",5000000],["fix","پیجتو درست کن",4500000],["brand","برند شخصی",8000000],
+["mini","MRB Mini · ریل تکی",900000],["bio","بیو و هایلایت",800000],["covers","پک کاور",1200000],["stories","پک استوری",1500000],["consult","مشاوره‌ی ۱ ساعته",1500000],
+["captions","پک ۳۰ کپشن",1800000],["aistart","شروع با هوش مصنوعی",1900000],["scn10","پک ۱۰ سناریو",2500000],["ads","راه‌اندازی تبلیغات",3500000],
+["product","عکاسی و ریل محصول",5500000],["event","پوشش رویداد",6000000],["duo","MRB Duo",18000000],["gold","باشگاه طلایی (ماهانه)",490000],
+["course","دوره‌ی Academy Pro",2900000],["vip","MRB VIP (ماهانه)",25000000],["single","سناریوی تکی",350000],["other","سفارشی / سایر",0]];
+const PKM=Object.fromEntries(PK.map(p=>[p[0],p]));
+const ST={lead:['👀 پرسید','#5aa9ff'],talk:['💬 مذاکره','#d4a85a'],won:['✅ خرید','#3ccf86'],lost:['❌ نخرید','#ff6b5e']};
+const SRC=['اینستاگرام','سایت','تلگرام','معرفی','حضوری','سایر'];
+const LOSS=['گرون بود','جواب نداد','بعداً','رفت سراغ یکی دیگه','نیازی نداشت','سایر'];
+let D=load(),tab='dash',flt='all',q='';
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||{c:[],goal:20000000}}catch(e){return{c:[],goal:20000000}}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){toast('ذخیره نشد!')}}
+const fa=n=>Number(n||0).toLocaleString('fa-IR');
+const tm=n=>{n=+n||0;if(n>=1e6){const m=n/1e6;return fa(+m.toFixed(m<10?1:0))+' میلیون'}if(n>=1e3)return fa(Math.round(n/1e3))+' هزار';return fa(n)};
+const fd=t=>new Date(t).toLocaleDateString('fa-IR',{month:'long',day:'numeric'});
+const day=t=>{const d=new Date(t);d.setHours(0,0,0,0);return+d};
+const T0=()=>day(Date.now());
+const esc=s=>String(s??'').replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+const ym=t=>{const p=new Intl.DateTimeFormat('en-u-ca-persian',{year:'numeric',month:'numeric'}).formatToParts(new Date(t));return p.find(x=>x.type==='year').value+'-'+p.find(x=>x.type==='month').value};
+const mName=t=>new Date(t).toLocaleDateString('fa-IR',{month:'short'});
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._);t._=setTimeout(()=>t.classList.remove('on'),1800)}
+const col=s=>{let h=0;for(const ch of s||'?')h=(h*31+ch.charCodeAt(0))%360;return`hsl(${h} 55% 68%)`};
+const paidAt=c=>(c.log||[]).filter(l=>l.s==='won').map(l=>l.t).pop()||c.upd||c.t;
+
+/* ---------- lock ---------- */
+async function sha(s){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('mrb:'+s));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+let pin='',first=!localStorage.getItem(PINK),conf=null;
+if(first)$('#lockT').textContent='یه رمز ۴ رقمی برای پنل بساز';
+$('#pad').innerHTML=[1,2,3,4,5,6,7,8,9,'',0,'⌫'].map(k=>k===''?'<span></span>':`<button data-k="${k}">${k==='⌫'?k:fa(k)}</button>`).join('');
+$('#pad').onclick=async e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k;
+ if(k==='⌫')pin=pin.slice(0,-1);else if(pin.length<4)pin+=k;
+ [...$('#dots').children].forEach((d,i)=>d.classList.toggle('on',i<pin.length));
+ if(pin.length<4)return;const h=await sha(pin);
+ if(first){if(!conf){conf=h;pin='';$('#lockT').textContent='دوباره همون رمز رو بزن';dots();return}
+  if(conf===h){localStorage.setItem(PINK,h);unlock()}else{conf=null;bad('تکراری نبود، از اول بساز')}}
+ else if(h===localStorage.getItem(PINK))unlock();else bad('رمز اشتباهه')};
+function dots(){[...$('#dots').children].forEach(d=>d.classList.remove('on'))}
+function bad(m){pin='';$('#lockT').textContent=m;$('#dots').classList.add('shake');setTimeout(()=>{$('#dots').classList.remove('shake');dots()},400)}
+function unlock(){pin='';dots();$('#lock').style.display='none';sessionStorage.setItem('mrb_u','1');render()}
+$('#lockB').onclick=()=>{sessionStorage.removeItem('mrb_u');first=false;$('#lockT').textContent='رمز ۴ رقمی پنل رو وارد کن';$('#lock').style.display='flex'};
+if(sessionStorage.getItem('mrb_u')&&!first)$('#lock').style.display='none';
+
+/* ---------- views ---------- */
+$('#today').textContent=new Date().toLocaleDateString('fa-IR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+$('#nav').onclick=e=>{const b=e.target.closest('button');if(!b)return;tab=b.dataset.t;document.querySelectorAll('#nav button').forEach(x=>x.classList.toggle('on',x===b));render();scrollTo(0,0)};
+$('#fab').onclick=()=>edit();
+function due(){return D.c.filter(c=>c.fu&&(c.st==='lead'||c.st==='talk')&&day(c.fu)<=T0())}
+function render(){const n=due().length;$('#fbd').hidden=!n;$('#fbd').textContent=fa(n);
+ $('#main').innerHTML=tab==='dash'?dash():tab==='list'?list():tab==='fol'?fol():sett();
+ if(tab==='list'){const s=$('#srch');s.value=q;s.oninput=()=>{q=s.value;$('#cl').innerHTML=cards()};}}
+
+function dash(){
+ const C=D.c,now=Date.now(),cm=ym(now);
+ const won=C.filter(c=>c.st==='won'),lost=C.filter(c=>c.st==='lost');
+ const paidM=won.filter(c=>ym(paidAt(c))===cm).reduce((a,c)=>a+(+c.paid||0),0);
+ const pm=new Date();pm.setDate(1);pm.setMonth(pm.getMonth()-1);const pmk=ym(pm);
+ const paidP=won.filter(c=>ym(paidAt(c))===pmk).reduce((a,c)=>a+(+c.paid||0),0);
+ const total=won.reduce((a,c)=>a+(+c.paid||0),0);
+ const owed=won.reduce((a,c)=>a+Math.max(0,(+c.price||0)-(+c.paid||0)),0);
+ const conv=won.length+lost.length?Math.round(won.length*100/(won.length+lost.length)):0;
+ const open=C.filter(c=>c.st==='lead'||c.st==='talk');
+ const pipe=open.reduce((a,c)=>a+(+c.price||0),0);
+ const avg=won.length?Math.round(won.reduce((a,c)=>a+(+c.price||0),0)/won.length):0;
+ const g=D.goal||1,pct=Math.min(100,Math.round(paidM*100/g));
+ const delta=paidP?Math.round((paidM-paidP)*100/paidP):null;
+ // 6 months
+ const ms=[];for(let i=5;i>=0;i--){const d=new Date();d.setDate(15);d.setMonth(d.getMonth()-i);ms.push([ym(d),mName(d),0])}
+ won.forEach(c=>{const m=ms.find(x=>x[0]===ym(paidAt(c)));if(m)m[2]+=+c.paid||0});
+ const mx=Math.max(...ms.map(m=>m[2]),1);
+ // funnel
+ const cnt=k=>C.filter(c=>c.st===k).length;const fmax=Math.max(C.length,1);
+ // top packages
+ const tp={};won.forEach(c=>{tp[c.pkg]=(tp[c.pkg]||0)+1});const tpl=Object.entries(tp).sort((a,b)=>b[1]-a[1]).slice(0,5);
+ const sr={};C.forEach(c=>{sr[c.src]=(sr[c.src]||[0,0]);sr[c.src][0]++;if(c.st==='won')sr[c.src][1]++});
+ const lr={};lost.forEach(c=>{if(c.why)lr[c.why]=(lr[c.why]||0)+1});
+ const R=40,L=2*Math.PI*R;
+ if(!C.length)return`<div class="empty"><div style="font-size:54px">📊</div><h2 style="margin:10px 0">هنوز مشتری‌ای ثبت نکردی</h2><div class="note">هر کی دایرکت داد یا از سایت پرسید رو با دکمه‌ی <b>+</b> ثبت کن.<br>آمار و درآمدت خودکار اینجا ساخته میشه.</div><br><button class="btn" onclick="edit()">➕ اولین مشتری</button> <button class="btn alt" onclick="demo()">👀 نمونه ببینم</button></div>`;
+ return`<div class="grid">
+ <div class="k hero"><svg class="ring" viewBox="0 0 100 100"><circle cx="50" cy="50" r="${R}" fill="none" stroke="#2f2a23" stroke-width="10"/><circle cx="50" cy="50" r="${R}" fill="none" stroke="url(#gg)" stroke-width="10" stroke-linecap="round" stroke-dasharray="${L*pct/100} ${L}" transform="rotate(-90 50 50)"/><defs><linearGradient id="gg"><stop offset="0" stop-color="#f0d08c"/><stop offset="1" stop-color="#d4a85a"/></linearGradient></defs><text x="50" y="56" text-anchor="middle" fill="#f3ece0" font-size="20" font-weight="900" font-family="Vazirmatn">${fa(pct)}٪</text></svg>
+ <div><div class="l" style="color:var(--mut);font-size:13px">درآمد این ماه</div><div class="v" style="font-size:28px;font-weight:900">${tm(paidM)} <span style="font-size:14px;color:var(--mut)">تومن</span></div>
+ <div class="d" style="font-size:12.5px;color:var(--mut)">هدف: ${tm(g)} ${delta===null?'':`· <span class="${delta>=0?'up':'down'}">${delta>=0?'▲':'▼'} ${fa(Math.abs(delta))}٪ نسبت به ماه قبل</span>`}</div></div></div>
+ <div class="k"><div class="l">✅ خریدار</div><div class="v">${fa(won.length)}</div><div class="d sub">از ${fa(C.length)} نفر</div></div>
+ <div class="k"><div class="l">🎯 نرخ تبدیل</div><div class="v">${fa(conv)}٪</div><div class="d sub">${fa(lost.length)} نفر نخریدن</div></div>
+ <div class="k"><div class="l">💬 در جریان</div><div class="v">${fa(open.length)}</div><div class="d sub">ارزش: ${tm(pipe)}</div></div>
+ <div class="k"><div class="l">💸 طلب از مشتری‌ها</div><div class="v ${owed?'down':''}">${tm(owed)}</div><div class="d sub">باقی‌مونده‌ی پرداخت</div></div>
+ <div class="k"><div class="l">💰 کل درآمد</div><div class="v">${tm(total)}</div><div class="d sub">از اول تا حالا</div></div>
+ <div class="k"><div class="l">🧾 میانگین هر خرید</div><div class="v">${tm(avg)}</div><div class="d sub">تومن</div></div>
+ </div>
+ ${due().length?`<h2>⏰ امروز پیگیری کن</h2>${due().slice(0,3).map(card).join('')}${due().length>3?`<button class="btn alt" style="width:100%" onclick="go('fol')">همه (${fa(due().length)})</button>`:''}`:''}
+ <h2>📈 درآمد ۶ ماه اخیر</h2><div class="card"><div class="bars">${ms.map(m=>`<div>${m[2]?`<b>${tm(m[2])}</b>`:''}<i style="height:${Math.max(2,m[2]*100/mx)}%"></i><span>${m[1]}</span></div>`).join('')}</div></div>
+ <h2>🔻 قیف فروش</h2><div class="card fun">${['lead','talk','won','lost'].map(k=>`<div><span>${ST[k][0]}</span><i style="width:${Math.max(3,cnt(k)*100/fmax)}%;background:${ST[k][1]}"></i><b>${fa(cnt(k))}</b></div>`).join('')}</div>
+ <h2>🏆 پرفروش‌ترین پکیج‌ها</h2><div class="card lst">${tpl.length?tpl.map(([k,v],i)=>`<div><b>${['🥇','🥈','🥉','④','⑤'][i]} ${esc((PKM[k]||['', k])[1])}</b><span>${fa(v)} فروش</span></div>`).join(''):'<div class="sub">هنوز فروشی نیست</div>'}</div>
+ <h2>📣 مشتری‌ها از کجا میان</h2><div class="card lst">${Object.entries(sr).sort((a,b)=>b[1][0]-a[1][0]).map(([k,[a,b]])=>`<div><b>${esc(k)}</b><span>${fa(a)} نفر، ${fa(b)} خرید — ${fa(a?Math.round(b*100/a):0)}٪</span></div>`).join('')}</div>
+ ${Object.keys(lr).length?`<h2>🤔 چرا نخریدن</h2><div class="card lst">${Object.entries(lr).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<div><b>${esc(k)}</b><span>${fa(v)} نفر</span></div>`).join('')}</div>`:''}`;}
+
+function card(c){const s=ST[c.st];const p=PKM[c.pkg]||['','—'];const late=c.fu&&(c.st==='lead'||c.st==='talk')&&day(c.fu)<T0();
+ const rest=c.st==='won'?Math.max(0,(+c.price||0)-(+c.paid||0)):0;
+ return`<div class="c" onclick="edit('${c.id}')"><div class="top"><div class="av" style="background:${col(c.name)}">${esc((c.name||'?').trim()[0]||'?')}</div>
+ <div style="flex:1;min-width:0"><div class="nm">${esc(c.name)}</div>${c.ig?`<div class="ig">@${esc(c.ig)}</div>`:''}</div>
+ <span class="pill" style="background:${s[1]}22;color:${s[1]}">${s[0]}</span></div>
+ <div class="row"><span class="tag">${esc(p[1])}</span><b>${tm(c.price)}</b>${rest?`<span class="down">· ${tm(rest)} مونده</span>`:''}${c.biz?`<span>· ${esc(c.biz)}</span>`:''}</div>
+ ${c.fu&&(c.st==='lead'||c.st==='talk')?`<div class="row ${late?'down':''}">⏰ پیگیری: ${day(c.fu)===T0()?'امروز':fd(c.fu)}${late?' (عقب افتاده)':''}</div>`:''}
+ ${c.st==='lead'||c.st==='talk'?`<div class="qs" onclick="event.stopPropagation()">${c.ig?`<button onclick="dm('${c.id}')">📩 دایرکت</button>`:''}<button onclick="snooze('${c.id}')">⏭ ۳ روز بعد</button><button onclick="setSt('${c.id}','won')">✅ خرید</button><button onclick="setSt('${c.id}','lost')">❌</button></div>`:''}</div>`}
+
+function cards(){const k=q.trim().toLowerCase();let C=D.c.filter(c=>(flt==='all'||c.st===flt)&&(!k||(c.name+' '+c.ig+' '+c.biz+' '+c.phone+' '+c.note).toLowerCase().includes(k)));
+ C.sort((a,b)=>(b.upd||b.t)-(a.upd||a.t));return C.length?C.map(card).join(''):'<div class="empty">چیزی پیدا نشد</div>'}
+function list(){const n=k=>k==='all'?D.c.length:D.c.filter(c=>c.st===k).length;
+ return`<input class="srch" id="srch" placeholder="🔍 جستجوی اسم، پیج، شماره…"><div class="chips">${[['all','همه'],...Object.entries(ST).map(([k,v])=>[k,v[0]])].map(([k,v])=>`<button class="chip${flt===k?' on':''}" onclick="flt='${k}';render()">${v} ${fa(n(k))}</button>`).join('')}</div><div id="cl">${cards()}</div>`}
+function fol(){const C=D.c.filter(c=>c.st==='lead'||c.st==='talk');const t=T0();
+ const g=[['🔴 عقب افتاده',C.filter(c=>c.fu&&day(c.fu)<t)],['🟡 امروز',C.filter(c=>c.fu&&day(c.fu)===t)],['🔵 روزهای بعد',C.filter(c=>c.fu&&day(c.fu)>t).sort((a,b)=>a.fu-b.fu)],['⚪ بدون تاریخ پیگیری',C.filter(c=>!c.fu)]];
+ const h=g.filter(x=>x[1].length).map(([n,a])=>`<h2>${n} (${fa(a.length)})</h2>${a.map(card).join('')}`).join('');
+ return h||'<div class="empty"><div style="font-size:50px">🎉</div><h2>کسی منتظر پیگیری نیست</h2></div>'}
+function sett(){return`<h2>🎯 هدف درآمد ماهانه</h2><div class="card"><div class="f"><label>مبلغ (تومن)</label><input inputmode="numeric" id="goal" value="${D.goal||''}"></div><button class="btn" onclick="D.goal=+($('#goal').value.replace(/\\D/g,''))||0;save();toast('ذخیره شد ✅')">ذخیره</button></div>
+ <h2>💾 پشتیبان‌گیری</h2><div class="card"><div class="note">اطلاعات فقط روی همین گوشی ذخیره میشه. هر هفته یه فایل پشتیبان بگیر تا اگه گوشی عوض شد یا سافاری پاکش کرد، چیزی از دست نره.</div><br>
+ <div class="two"><button class="btn" onclick="exp()">⬇️ فایل پشتیبان</button><button class="btn alt" onclick="$('#imp').click()">⬆️ بازگردانی</button></div><br>
+ <button class="btn alt" style="width:100%" onclick="csv()">📗 خروجی اکسل (CSV)</button></div>
+ <h2>🔐 امنیت</h2><div class="card"><button class="btn alt" style="width:100%" onclick="if(confirm('رمز جدید بسازی؟')){localStorage.removeItem('${PINK}');location.reload()}">تغییر رمز</button></div>
+ <h2>⚠️ خطرناک</h2><div class="card"><button class="btn bad" style="width:100%" onclick="if(confirm('همه‌ی مشتری‌ها پاک بشن؟ برنمی‌گرده!')){D.c=[];save();render();toast('پاک شد')}">🗑 پاک کردن همه</button></div>
+ <div class="note" style="text-align:center;margin-top:20px">MRB Panel · ${fa(D.c.length)} مشتری</div>`}
+function go(t){document.querySelector(`#nav [data-t=${t}]`).click()}
+
+/* ---------- edit ---------- */
+let cur=null;
+function edit(id){const c=id?D.c.find(x=>x.id===id):{id:'',name:'',ig:'',phone:'',biz:'',src:'اینستاگرام',pkg:'pro',price:PKM.pro[2],paid:0,st:'lead',fu:Date.now()+864e5,note:'',why:'',log:[]};
+ cur=JSON.parse(JSON.stringify(c));const o=(a,v)=>a.map(x=>`<option${x===v?' selected':''}>${x}</option>`).join('');
+ $('#sh').innerHTML=`<div style="display:flex;align-items:center"><h3 style="flex:1">${id?'✏️ ویرایش مشتری':'➕ مشتری جدید'}</h3><button class="ib" onclick="close_()">✕</button></div>
+ ${id?'':`<div class="f"><label>📋 متن دایرکت رو اینجا بچسبون (اختیاری، خودکار پر میشه)</label><textarea id="paste" rows="2" placeholder="مثلاً: سلام، پکیج پرو رو می‌خوام برای کافه‌م… @cafe_sari"></textarea></div>`}
+ <div class="f"><label>وضعیت</label><div class="seg" id="seg">${Object.entries(ST).map(([k,v])=>`<button data-s="${k}" style="${cur.st===k?`background:${v[1]};color:#16120b;font-weight:800;border-color:${v[1]}`:''}">${v[0]}</button>`).join('')}</div></div>
+ <div class="two"><div class="f"><label>اسم *</label><input id="e_name" value="${esc(cur.name)}"></div><div class="f"><label>آیدی اینستا</label><input id="e_ig" dir="ltr" value="${esc(cur.ig)}" placeholder="cafe_sari"></div></div>
+ <div class="two"><div class="f"><label>شماره</label><input id="e_phone" dir="ltr" inputmode="tel" value="${esc(cur.phone)}"></div><div class="f"><label>نوع کسب‌وکار</label><input id="e_biz" value="${esc(cur.biz)}" placeholder="کافه، باشگاه…"></div></div>
+ <div class="f"><label>پکیج</label><select id="e_pkg">${PK.map(p=>`<option value="${p[0]}"${p[0]===cur.pkg?' selected':''}>${p[1]}${p[2]?' — '+tm(p[2]):''}</option>`).join('')}</select></div>
+ <div class="two"><div class="f"><label>قیمت نهایی (تومن)</label><input id="e_price" inputmode="numeric" value="${cur.price||''}"></div><div class="f"><label>پرداخت‌شده (تومن)</label><input id="e_paid" inputmode="numeric" value="${cur.paid||''}"></div></div>
+ <div class="two"><div class="f"><label>از کجا اومد</label><select id="e_src">${o(SRC,cur.src)}</select></div><div class="f"><label>تاریخ پیگیری</label><input id="e_fu" type="date" value="${cur.fu?new Date(cur.fu-new Date(cur.fu).getTimezoneOffset()*6e4).toISOString().slice(0,10):''}"></div></div>
+ <div class="f" id="whyB" style="${cur.st==='lost'?'':'display:none'}"><label>چرا نخرید؟</label><select id="e_why"><option value="">—</option>${o(LOSS,cur.why)}</select></div>
+ <div class="f"><label>یادداشت</label><textarea id="e_note" rows="3">${esc(cur.note)}</textarea></div>
+ ${cur.log&&cur.log.length?`<div class="f"><label>تاریخچه</label><div class="log">${cur.log.slice().reverse().map(l=>`<div>${fd(l.t)} — ${ST[l.s]?ST[l.s][0]:esc(l.s)}</div>`).join('')}</div></div>`:''}
+ <div class="two" style="margin-top:6px"><button class="btn" onclick="commit()">💾 ذخیره</button>${id?`<button class="btn bad" onclick="del('${id}')">🗑 حذف</button>`:`<button class="btn alt" onclick="close_()">انصراف</button>`}</div>`;
+ $('#sheet').classList.add('on');
+ $('#seg').onclick=e=>{const b=e.target.closest('[data-s]');if(!b)return;cur.st=b.dataset.s;[...$('#seg').children].forEach(x=>{const v=ST[x.dataset.s];const on=x===b;x.style.cssText=on?`background:${v[1]};color:#16120b;font-weight:800;border-color:${v[1]}`:''});$('#whyB').style.display=cur.st==='lost'?'':'none';if(cur.st==='won'&&!+$('#e_paid').value)$('#e_paid').value=$('#e_price').value};
+ $('#e_pkg').onchange=()=>{const p=PKM[$('#e_pkg').value];if(p[2])$('#e_price').value=p[2]};
+ const ps=$('#paste');if(ps)ps.oninput=()=>parse(ps.value);}
+function parse(t){const ig=t.match(/@([A-Za-z0-9._]{3,30})/);if(ig)$('#e_ig').value=ig[1];
+ const ph=t.match(/(?:\+98|0)9[0-9۰-۹]{9}/);if(ph)$('#e_phone').value=ph[0];
+ const map=[['پریمیوم','premium'],['premium','premium'],['پرو','pro'],['pro','pro'],['استارت','start'],['start','start'],['تکی','mini'],['ریل تکی','mini'],['آزمایشی','trial'],['مناسبتی','occ'],['یلدا','occ'],['کاور','covers'],['استوری','stories'],['مشاوره','consult'],['کپشن','captions'],['تبلیغ','ads'],['عکاسی','product'],['رویداد','event'],['ماهانه','monthly'],['vip','vip'],['دوره','course']];
+ const lo=t.toLowerCase();for(const[w,k]of map)if(lo.includes(w)){$('#e_pkg').value=k;$('#e_price').value=PKM[k][2];break}
+ const bz=['کافه','رستوران','باشگاه','آرایشگاه','سالن','فروشگاه','مغازه','کلینیک','آموزشگاه','فرش','پوشاک','گالری','مطب','دکتر','شیرینی'];for(const b of bz)if(t.includes(b)){$('#e_biz').value=b;break}
+ if(!$('#e_note').value)$('#e_note').value=t.slice(0,300)}
+function num(v){return+(String(v).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/\D/g,''))||0}
+function commit(){const g=k=>$('#e_'+k).value.trim();if(!g('name')){toast('اسم رو بنویس');$('#e_name').focus();return}
+ const now=Date.now();const old=D.c.find(x=>x.id===cur.id);
+ Object.assign(cur,{name:g('name'),ig:g('ig').replace(/^@/,''),phone:g('phone'),biz:g('biz'),pkg:g('pkg'),price:num(g('price')),paid:num(g('paid')),src:g('src'),note:g('note'),why:cur.st==='lost'?g('why'):'',fu:g('fu')?+new Date(g('fu')+'T09:00'):0,upd:now});
+ if(!old||old.st!==cur.st)cur.log=[...(cur.log||[]),{t:now,s:cur.st}];
+ if(!old){cur.id=now.toString(36)+Math.random().toString(36).slice(2,6);cur.t=now;D.c.push(cur)}else D.c[D.c.indexOf(old)]=cur;
+ save();close_();render();toast(cur.st==='won'?'🎉 تبریک! فروش ثبت شد':'ذخیره شد ✅')}
+function del(id){if(!confirm('حذف بشه؟'))return;D.c=D.c.filter(c=>c.id!==id);save();close_();render();toast('حذف شد')}
+function close_(){$('#sheet').classList.remove('on')}
+$('#sheet').onclick=e=>{if(e.target.id==='sheet')close_()};
+function setSt(id,s){const c=D.c.find(x=>x.id===id);if(s==='won'){edit(id);cur.st='won';document.querySelector('#seg [data-s=won]').click();return}
+ if(s==='lost'){edit(id);document.querySelector('#seg [data-s=lost]').click();return}}
+function snooze(id){const c=D.c.find(x=>x.id===id);c.fu=T0()+3*864e5+9*36e5;c.upd=Date.now();save();render();toast('۳ روز دیگه یادت میندازم ⏭')}
+function dm(id){const c=D.c.find(x=>x.id===id);window.open('https://ig.me/m/'+encodeURIComponent(c.ig),'_blank')}
+
+/* ---------- backup ---------- */
+function dl(name,data,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>a.remove(),500)}
+function exp(){dl('mrb-panel-'+new Date().toISOString().slice(0,10)+'.json',JSON.stringify(D,null,1),'application/json');toast('فایل پشتیبان دانلود شد')}
+function csv(){const h=['اسم','اینستا','شماره','کسب‌وکار','پکیج','قیمت','پرداخت‌شده','وضعیت','منبع','دلیل نخریدن','تاریخ ثبت','یادداشت'];
+ const r=D.c.map(c=>[c.name,c.ig,c.phone,c.biz,(PKM[c.pkg]||['',c.pkg])[1],c.price,c.paid,ST[c.st][0],c.src,c.why,new Date(c.t).toLocaleDateString('fa-IR'),c.note]);
+ dl('mrb-customers.csv','﻿'+[h,...r].map(x=>x.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\n'),'text/csv');toast('فایل اکسل دانلود شد')}
+$('#imp').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const j=JSON.parse(r.result);if(!Array.isArray(j.c))throw 0;if(confirm(`${fa(j.c.length)} مشتری بازگردانی بشه؟ (اطلاعات فعلی جایگزین میشه)`)){D=j;save();render();toast('بازگردانی شد ✅')}}catch(_){toast('فایل درست نیست')}};r.readAsText(f);e.target.value=''};
+
+/* ---------- demo ---------- */
+function demo(){const n=Date.now(),d=864e5;const mk=(name,ig,biz,pkg,st,ago,paid,src,fu,why)=>{const price=PKM[pkg][2];return{id:Math.random().toString(36).slice(2),name,ig,phone:'',biz,src,pkg,price,paid:st==='won'?(paid??price):0,st,fu:fu?T0()+fu*d+9*36e5:0,note:'(نمونه)',why:why||'',t:n-ago*d,upd:n-ago*d+d,log:[{t:n-ago*d,s:'lead'},...(st!=='lead'?[{t:n-ago*d+d,s:st}]:[])]}};
+ D.c=[mk('کافه رز','cafe_rose_sari','کافه','pro','won',4,null,'اینستاگرام'),mk('باشگاه آرتا','arta_gym','باشگاه','start','won',38,3500000,'سایت'),mk('فرش مهر و تکس','mehrtex','فرش','occ','won',2,null,'معرفی'),
+ mk('سالن زیبایی نیلا','nila_beauty','سالن','premium','talk',3,0,'اینستاگرام',0),mk('شیرینی‌سرای البرز','alborz_sweets','شیرینی','mini','lead',1,0,'سایت',1),mk('آموزشگاه پلکان','plekan_plus','آموزشگاه','monthly','won',70,null,'معرفی'),
+ mk('پوشاک ایلیا','ilya_shop','پوشاک','fix','lost',12,0,'اینستاگرام',0,'گرون بود'),mk('رستوران دریا','darya_rest','رستوران','pro','lost',20,0,'تلگرام',0,'جواب نداد'),mk('کلینیک لبخند','labkhand_clinic','کلینیک','pro','talk',6,0,'اینستاگرام',-2),mk('معلم ریاضی','math_teacher','آموزشی','scn10','won',100,null,'معرفی')];
+ save();render();toast('اطلاعات نمونه اضافه شد (بعداً از تنظیمات پاکش کن)')}
+if($('#lock').style.display==='none')render();
+</script></body></html>
