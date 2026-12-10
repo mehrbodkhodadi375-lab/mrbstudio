@@ -381,6 +381,12 @@ html[dir=ltr] body{font-family:Montserrat,Vazirmatn,Tahoma,sans-serif}
 
 <section class="band" id="scenarios"><div class="in">
   <div class="sec-h reveal"><div><h2>فروشگاه سناریو</h2><p>سناریوی آماده‌ی ریلز برای کسب‌وکار خودت: قلاب سه ثانیه‌ی اول، متن کامل، لیست شات‌ها و کپشن. بعد از پرداخت، فایل کامل رو توی دایرکت می‌گیری.</p></div></div>
+  <div class="card" id="cxbox" style="padding:16px;margin-bottom:14px;border:1px solid #d4a85a66">
+   <b style="font-size:17px">✍️ حوزه‌ی کاریت توی لیست نیست؟</b>
+   <p class="mut" style="margin:6px 0 10px">حوزه‌ت رو بنویس؛ یه سناریوی <b>اختصاصی</b> فقط برای کسب‌وکار خودت می‌نویسیم: هوک، متن، شات‌لیست و کپشن.</p>
+   <div style="display:flex;gap:8px;flex-wrap:wrap"><input id="cx-f" placeholder="مثلاً: فرش‌فروشی، کلینیک دندان، گل‌فروشی…" style="flex:1;min-width:200px;padding:12px;border-radius:12px;border:1px solid #444;background:#111;color:#fff;font:inherit">
+   <button class="btn" type="button" id="cx-add">سفارش اختصاصی — <span id="cx-p"></span></button></div>
+   <div class="mut" style="font-size:13px;margin-top:8px">سناریوی آماده: <span id="cx-r"></span> | اختصاصی: <span id="cx-p2"></span></div></div>
   <div class="chips sc-row" id="cats"></div><div class="sc" id="sc"></div>
 </div></section>
 
@@ -471,9 +477,9 @@ html[dir=ltr] body{font-family:Montserrat,Vazirmatn,Tahoma,sans-serif}
   <div class="sec-h"><div><h2>قرارداد و سفارش</h2><p>بدون درگاه بانکی؛ ساده و کارت‌به‌کارت.</p></div></div>
   <div class="steps">
     <div class="st"><b>انتخاب</b><div class="mut">پکیج یا سناریوی مورد نظرت رو به سبد اضافه کن.</div></div>
-    <div class="st"><b>قرارداد</b><div class="mut">فرم رو پر کن و شرایط قرارداد رو تأیید کن.</div></div>
+    <div class="st"><b>ثبت سفارش</b><div class="mut">فرم رو پر کن، شرایط رو تأیید کن و «ثبت سفارش» رو بزن.</div></div>
     <div class="st"><b>کارت‌به‌کارت</b><div class="mut">مبلغ رو به شماره کارت پایین واریز کن.</div></div>
-    <div class="st"><b>ارسال رسید</b><div class="mut">متن سفارش و عکس رسید رو توی دایرکت بفرست. کد پیگیری رو نگه دار.</div></div>
+    <div class="st"><b>ارسال رسید</b><div class="mut">عکس رسید رو همین‌جا توی سایت آپلود کن و «پرداخت کردم» رو بزن. کد پیگیری رو نگه دار.</div></div>
   </div>
   <div class="cols">
     <form class="box" id="form" novalidate><h3>فرم سفارش</h3>
@@ -485,9 +491,10 @@ html[dir=ltr] body{font-family:Montserrat,Vazirmatn,Tahoma,sans-serif}
       <label for="f-ref">کد معرف (اگه کسی معرفی‌ات کرده)</label><input id="f-ref" class="m" placeholder="REF-XXXX" style="text-align:right">
       <label for="f-note">توضیحات (اختیاری)</label><textarea id="f-note" placeholder="درباره‌ی کسب‌وکار، مخاطب یا ایده‌ات بگو"></textarea>
       <label class="chk"><input type="checkbox" id="f-ok"><span>شرایط قرارداد همکاری رو خوندم و قبول دارم.</span></label>
-      <button class="btn wide" type="submit">ساخت متن سفارش</button>
-      <div class="out" id="out"></div>
-      <div id="after" style="display:none;gap:8px;margin-top:10px"><button type="button" class="btn y" id="copyorder">کپی متن سفارش</button><a class="btn alt" href="https://ig.me/m/mrb.studio13">ارسال در دایرکت اینستاگرام</a></div>
+      <button class="btn wide" type="submit">ثبت سفارش ✅</button>
+      <div id="pay" style="display:none"></div>
+      <div class="out" id="out" style="display:none"></div>
+      <div id="after" style="display:none;gap:8px;margin-top:10px"><div class="mut" style="font-size:13px;grid-column:1/-1">یا اگه راحت‌تری، متن سفارش و رسید رو دستی بفرست:</div><button type="button" class="btn alt sm" id="copyorder">کپی متن سفارش</button><a class="btn alt sm" href="https://ig.me/m/mrb.studio13">دایرکت اینستاگرام</a></div>
       <div id="thanks"></div>
     </form>
     <div class="box"><h3>شرایط قرارداد همکاری</h3>
@@ -551,7 +558,9 @@ html[dir=ltr] body{font-family:Montserrat,Vazirmatn,Tahoma,sans-serif}
 /* ===================== تنظیمات (این‌ها رو با اطلاعات واقعی پر کن) ===================== */
 const CONFIG={
   card:'6219 8613 5971 3012', cardName:'',
-  prices:{single:350000,trial:2500000,occ:4000000,rstart:5250000,rpro:7500000,rpremium:11250000,monthly:8000000,s3start:17000000,s3pro:24000000,s3premium:36000000,j6start:25000000,j6pro:36000000,j6premium:54000000,launch:5000000,fix:4500000,brand:8000000,start:7000000,pro:10000000,premium:15000000},
+  /* ارسال خودکار سفارش و رسید به ربات «بله» — توکن ربات و chat id خودت */
+  bale:{token:'',chat:''},
+  prices:{single:150000,customScn:200000,trial:2500000,occ:4000000,rstart:5250000,rpro:7500000,rpremium:11250000,monthly:8000000,s3start:17000000,s3pro:24000000,s3premium:36000000,j6start:25000000,j6pro:36000000,j6premium:54000000,launch:5000000,fix:4500000,brand:8000000,start:7000000,pro:10000000,premium:15000000},
   promo:{text:'تخفیف ویژه‌ی افتتاح سایت: ۲۰٪ روی همه‌ی سناریوها با کد',code:'MRB20',ends:'2026-12-10T23:59:00+03:30'},
   gameCode:'MRB-PLAY10', gameCodeText:'۱۰٪ تخفیف خرید سناریو',
   wheelCodes:{WHEEL5:'۵٪ تخفیف',WHEEL10:'۱۰٪ تخفیف','FREE-PROMPT':'پک ۳۰ پرامپت رایگان (کد رو توی دایرکت بفرست)','FREE-SCN':'یک سناریوی رایگان (کد رو توی دایرکت بفرست)'},
@@ -562,7 +571,7 @@ const CONFIG={
   flash:{title:'🍉 جشنواره‌ی یلدای MRB',gift:'🎁 هدیه: پک ۳۰ پرامپت اینستاگرام با هوش مصنوعی',pct:15,ends:'2026-12-21T23:59:00+03:30',ids:['start','pro','premium','trial','occ','rstart','rpro','rpremium','launch','fix','brand']},
   capacity:{total:20,taken:7},
   prompts:[{id:'p30',n:'پک ۳۰ پرامپت اینستاگرام',k:'۳۰ پرامپت',d:'پک عمومی؛ برای هر کسب‌وکاری',p:290000,f:0},{id:'p30x',n:'پک ۳۰ پرامپت اختصاصی',k:'۳۰ پرامپت',d:'بازنویسی‌شده مخصوص حوزه‌ی تو',p:490000,f:1,star:'پیشنهاد ما'},{id:'p100x',n:'پک ۱۰۰ پرامپت اختصاصی',k:'۱۰۰ پرامپت',d:'مخصوص حوزه‌ی تو + یک جلسه راهنمای استفاده',p:990000,f:1}],
-  custom:{reel:850000,scenario:300000,story:120000,cover:1000000},
+  custom:{reel:850000,scenario:200000,story:120000,cover:1000000},
   inst:{months:4,min:7000000},
   referral:{pct:5},
   loyalty:{per1m:10,reward:100,rewardText:'یه سناریوی رایگان'},
@@ -697,6 +706,8 @@ function renderSC(){$('#cats').innerHTML=CATS.map(c=>`<button class="chip${c===c
   $('#sc').innerHTML=SC.map((s,i)=>[s,i]).filter(([s])=>cat==='همه'||s.c===cat).map(([s,i])=>`<div class="s"><span class="tag">سناریوی ${s.t}</span><q>«${s.h}»</q><div class="blur">شات ۱: کلوزآپ از دست‌ها… شات ۲: نمای باز از فضا… دیالوگ: …</div>
   <div class="row" style="margin-top:auto"><span class="price" style="font-size:22px">${toman(CONFIG.prices.single)}</span><button class="btn sm" data-add="sc:${i}">خرید</button></div></div>`).join('')}
 renderSC();
+$('#cx-p').textContent=toman(CONFIG.prices.customScn);$('#cx-p2').textContent=toman(CONFIG.prices.customScn);$('#cx-r').textContent=toman(CONFIG.prices.single);
+$('#cx-add').onclick=()=>{const f=$('#cx-f').value.trim();if(!f){toast('اول حوزه‌ی کاریت رو بنویس');$('#cx-f').focus();return}const k='cx:'+encodeURIComponent(f);cart.push(k);renderCart();toast('سناریوی اختصاصی «'+f+'» به سبد اضافه شد؛ برو «سفارش»')};
 const PRC=['کافه و رستوران','آرایشگاه و زیبایی','پوشاک','آموزشگاه و معلم','باشگاه ورزشی','فروشگاه','پزشکی و کلینیک','املاک'];
 function renderPR(){const f=$('#pr-f').value.trim();store.set('mrb_prf',f);
  $('#pr-c').innerHTML=PRC.map(c=>`<button class="chip${c===f?' on':''}" data-prf="${c}">${c}</button>`).join('');
@@ -925,7 +936,8 @@ const itemOf=k=>{const a=k.split(':'),t=a[0],v=a[1];if(t==='pk'){const p=PK.find
   if(t==='cu'){const[r,s,st,c]=v.split('-').map(Number);return{n:`پکیج دلخواه (${fa(r)} ریلز، ${fa(s)} سناریو، ${fa(st)} استوری${c?'، کاور':''})`,p:customPrice(r,s,st,c)}}
   if(t==='pr'){const x=CONFIG.prompts.find(q=>q.id===v);const f=decodeURIComponent(a[2]||'');return{n:x.n+(f?' · حوزه: '+f:''),p:x.p}}
   if(t==='gf'){const g=store.get('mrb_gifts',{})[a[2]]||{};return{n:`کارت هدیه ${giftLabel(v)}${g.to?' برای '+g.to:''}`,p:giftValue(v)}}
-  return{n:'سناریوی '+SC[+v].t,p:CONFIG.prices.single}};
+  if(t==='cx'){const f=decodeURIComponent(v||'');return{n:'سناریوی اختصاصی'+(f?' · حوزه: '+f:''),p:CONFIG.prices.customScn}}
+  return{n:'سناریوی آماده‌ی '+SC[+v].t,p:CONFIG.prices.single}};
 function renderCart(){store.set('mrb_cart',cart);$('#cdot').hidden=!cart.length;$('#cart').innerHTML=cart.length?cart.map((k,i)=>{const it=itemOf(k);return`<div class="ci"><span>${it.n} · <span class="mut">${toman(it.p)}</span></span><button type="button" data-rm="${i}">حذف</button></div>`}).join(''):'<div class="mut" style="font-size:14px">هنوز چیزی انتخاب نکردی. از <a href="#packages">پکیج‌ها</a> یا <a href="#scenarios">فروشگاه سناریو</a> اضافه کن.</div>';
   const tot=cart.reduce((a,k)=>a+itemOf(k).p,0),cd=codeDisc(),fin=finalTot(tot);const te=$('#total');te.style.display=cd&&cart.length?'block':'';te.innerHTML=cart.length?(cd?`<div class="row"><span>جمع کل</span><span class="mut" style="text-decoration:line-through">${toman(tot)}</span></div><div class="row" style="color:#3ddc84"><span>🎉 ${cd.label} (${fa(cd.pct)}٪)</span><span>−${toman(tot-fin)}</span></div><div class="row" style="font-size:19px"><span>مبلغ قابل پرداخت</span><span class="gold">${toman(fin)}</span></div>`:`<span>جمع کل</span><span class="gold">${toman(tot)}</span>`):'';renderInst(fin)}
 function codeDisc(){const e=document.getElementById('f-code');if(!e)return null;return CONFIG.codes[e.value.trim().toUpperCase()]||null}
@@ -944,7 +956,7 @@ let revText='';$('#revf').addEventListener('submit',e=>{e.preventDefault();const
 
 /* ===================== CHATBOT ===================== */
 const FAQ=[[['قیمت','هزینه','چند','تومن','تومان'],()=>`پکیج‌ها: Start ${toman(CONFIG.prices.start)}، Pro ${toman(CONFIG.prices.pro)}، Premium ${toman(CONFIG.prices.premium)}. هر سناریوی آماده ${toman(CONFIG.prices.single)}. کد تخفیف فعال: ${CONFIG.promo.code}`],
-[['پرداخت','کارت','واریز','درگاه'],()=>'پرداخت کارت‌به‌کارته. شماره کارت توی بخش «سفارش» هست. بعد از واریز، عکس رسید و متن سفارش رو توی دایرکت بفرست.'],
+[['پرداخت','کارت','واریز','درگاه'],()=>'پرداخت کارت‌به‌کارته و همه‌چی توی خود سایته: سفارش رو ثبت کن، شماره کارت رو می‌بینی، واریز کن و عکس رسید رو همون‌جا آپلود کن.'],
 [['زمان','تحویل','طول','آماده'],()=>'سناریوهای آماده زود تحویل داده می‌شن. زمان دقیق تحویل هر پکیج قبل از شروع کار توی دایرکت اعلام و تأیید می‌شه.'],
 [['اصلاح','تغییر','ویرایش','خوشم'],()=>'هر سناریو و ویدیو تا ۲ بار اصلاح رایگان داره.'],
 [['بدون فیلم','ریموت','خودم فیلم','شهر دیگه'],()=>`پکیج‌های «بدون فیلم‌برداری» (Remote): فیلم‌ها رو خودت با گوشی می‌گیری، ما سناریو، راهنما و ادیت رو انجام می‌دیم؛ ۲۵٪ ارزون‌تر: Start ${toman(CONFIG.prices.rstart)}، Pro ${toman(CONFIG.prices.rpro)}، Premium ${toman(CONFIG.prices.rpremium)}.`],
@@ -952,7 +964,7 @@ const FAQ=[[['قیمت','هزینه','چند','تومن','تومان'],()=>`پک
 [['فیلم','فیلمبرداری','حضوری'],()=>'فیلم‌برداری حضوری توی ساری انجام می‌شه. برای شهرهای دیگه پکیج‌های «بدون فیلم‌برداری» داریم.'],
 [['شهر','تهران','آنلاین'],()=>'سناریو و مشاوره برای همه‌ی شهرها آنلاینه؛ فیلم‌برداری فقط ساری.'],
 [['فرق','مقایسه','استارت','پرو','پریمیوم'],()=>'Start: ۸ ریلز، ۱۰ سناریو، ۱۰ استوری. Pro: ۱۲ ریلز، ۱۵ سناریو، ۱۲ استوری و طراحی کاور. Premium: ۱۶ ریلز، ۲۰ سناریو، ۴۰ استوری. جدول کامل توی بخش پکیج‌هاست.'],
-[['سناریو','فایل'],()=>'سناریوی کامل شامل قلاب، متن، شات‌لیست و کپشنه و بعد از تأیید پرداخت توی دایرکت برات فرستاده می‌شه.'],
+[['سناریو','فایل'],()=>`سناریوی آماده ${toman(CONFIG.prices.single)} و سناریوی اختصاصی (برای هر حوزه‌ای) ${toman(CONFIG.prices.customScn)}. شامل قلاب، متن، شات‌لیست و کپشنه و بعد از تأیید پرداخت برات فرستاده می‌شه.`],
 [['قرارداد','شرایط','ضمانت','برگشت'],()=>'خلاصه‌ی قرارداد: ۵۰٪ پیش‌پرداخت برای پکیج‌ها، ۲ بار اصلاح رایگان، و پیش‌پرداخت بعد از شروع کار برنمی‌گرده. متن کامل توی بخش «سفارش» هست.'],
 [['پیگیری','وضعیت','سفارشم'],()=>'برو بخش «باشگاه» و کد پیگیری‌ات (مثل MRB-XXXXX) رو بزن تا مرحله‌ی سفارشت رو ببینی.'],
 [['قسط','اقساط','قسطی'],()=>`سفارش‌های ${toman(CONFIG.inst.min)} به بالا رو می‌شه ${CONFIG.inst.months} قسطه و بدون سود پرداخت کرد. توی فرم سفارش تیکش رو بزن.`],
@@ -1065,6 +1077,49 @@ function anarGame(){G.innerHTML=`<div class="gstat"><span>امتیاز: <b id="a
   raf=requestAnimationFrame(loop)};
  $('#anGo').onclick=()=>{$('#anGo').remove();run=true;raf=requestAnimationFrame(loop)}}
 
+
+/* ===================== IN-SITE PAYMENT ===================== */
+let PAYFILE=null;
+function payNow(o){const tot0=cart.reduce((a,k)=>a+itemOf(k).p,0)||1,r=o.tot/tot0;
+  if(o.inst)return instPlan(o.tot)[0].amt;
+  const sum=cart.reduce((a,k)=>{const t=k.split(':')[0],p=itemOf(k).p;return a+((t==='pk'||t==='cu')?p*0.5:p)},0);
+  return Math.round(sum*r/1e3)*1e3}
+function showPay(o,text,pts){const amt=payNow(o),full=amt>=o.tot;
+  const box=$('#pay');box.style.display='block';box.innerHTML=`<div class="paybox" style="margin-top:14px;border:1px solid #d4a85a88;border-radius:18px;padding:16px;background:#15120c">
+   <div style="font-weight:900;font-size:18px">✅ سفارشت ثبت شد — کد پیگیری: <span class="gold m">${o.oid}</span></div>
+   <div style="margin:12px 0 4px" class="mut">${full?'مبلغ قابل پرداخت':(o.inst?'قسط اول (قابل پرداخت الان)':'پیش‌پرداخت ۵۰٪ (قابل پرداخت الان)')}</div>
+   <div style="font-size:26px;font-weight:900" class="gold">${toman(amt)}</div>
+   ${full?'':`<div class="mut" style="font-size:13px">جمع کل سفارش: ${toman(o.tot)}</div>`}
+   <div style="margin-top:14px" class="mut">۱) این مبلغ رو به این کارت واریز کن:</div>
+   <div class="cardno m" style="margin:6px 0">${CONFIG.card}</div>${CONFIG.cardName?`<div class="mut" style="text-align:center">به نام ${esc(CONFIG.cardName)}</div>`:''}
+   <button type="button" class="btn y wide" id="pcopy">کپی شماره کارت</button>
+   <div style="margin-top:16px" class="mut">۲) عکس یا اسکرین‌شات رسید رو انتخاب کن:</div>
+   <label class="btn alt wide" style="margin-top:6px;cursor:pointer">📷 انتخاب عکس رسید<input type="file" id="pfile" accept="image/*" style="display:none"></label>
+   <img id="pprev" style="display:none;max-width:100%;max-height:260px;border-radius:12px;margin:10px auto 0">
+   <div style="margin-top:16px" class="mut">۳) بزن:</div>
+   <button type="button" class="btn wide" id="psend" style="margin-top:6px">💳 پرداخت کردم، ثبت رسید</button>
+   <div id="pstat" style="margin-top:10px"></div></div>`;
+  $('#pcopy').onclick=()=>copy(CONFIG.card.replace(/\D/g,''));
+  $('#pfile').onchange=e=>{const f=e.target.files[0];if(!f)return;compressImg(f).then(b=>{PAYFILE=b;const u=URL.createObjectURL(b);const im=$('#pprev');im.src=u;im.style.display='block';toast('رسید انتخاب شد ✓')})};
+  $('#psend').onclick=()=>sendPay(o,text,amt,pts);
+  box.scrollIntoView({behavior:'smooth',block:'start'});sfx.win();}
+function compressImg(f){return new Promise(res=>{const img=new Image();img.onload=()=>{const k=Math.min(1,1600/Math.max(img.width,img.height));const c=document.createElement('canvas');c.width=img.width*k|0;c.height=img.height*k|0;c.getContext('2d').drawImage(img,0,0,c.width,c.height);c.toBlob(b=>res(b||f),'image/jpeg',0.85)};img.onerror=()=>res(f);img.src=URL.createObjectURL(f)})}
+async function sendPay(o,text,amt,pts){const st=$('#pstat');
+  if(!PAYFILE){toast('اول عکس رسید رو انتخاب کن');return}
+  const btn=$('#psend');btn.disabled=true;btn.textContent='در حال ارسال…';
+  const msg=text+`\n\n💳 مبلغ واریزی اعلام‌شده: ${toman(amt)}\n(رسید پیوست شده)`;
+  let ok=false;const B=CONFIG.bale||{};
+  if(B.token&&B.chat){try{const u='https://tapi.bale.ai/bot'+B.token;
+    const f1=new FormData();f1.append('chat_id',B.chat);f1.append('text',msg.slice(0,4000));
+    await fetch(u+'/sendMessage',{method:'POST',mode:'no-cors',body:f1});
+    const f2=new FormData();f2.append('chat_id',B.chat);f2.append('caption','🧾 رسید سفارش '+o.oid+' · '+toman(amt));f2.append('photo',PAYFILE,'receipt-'+o.oid+'.jpg');
+    await fetch(u+'/sendPhoto',{method:'POST',mode:'no-cors',body:f2});ok=true}catch(e){ok=false}}
+  try{const L=store.get('mrb_myorders',[]);L.unshift({oid:o.oid,items:o.items,tot:o.tot,paid:amt,t:Date.now()});store.set('mrb_myorders',L.slice(0,20))}catch(e){}
+  if(ok){btn.textContent='✅ رسید ثبت شد';st.innerHTML=`<div class="thanks"><div style="font-size:40px">🎉</div><h3>رسید و سفارشت برای ما ارسال شد!</h3><p class="mut">کد پیگیری: <b class="gold m">${o.oid}</b><br>بعد از بررسی پرداخت، سفارشت رو تحویل می‌دیم و با شماره‌ای که دادی باهات در تماس هستیم.</p>
+     <div class="prize" style="margin-top:8px">🎁 هدیه‌ی خرید بعدیت: ${esc(CONFIG.thanksText)}<br><b class="m">${CONFIG.thanksCode}</b></div><p style="margin-top:10px">⭐ با این خرید <b class="gold">${fa(pts)}</b> امتیاز وفاداری می‌گیری.</p></div>`;
+    cart=[];renderCart();sfx.win()}
+  else{btn.disabled=false;btn.textContent='💳 پرداخت کردم، ثبت رسید';st.innerHTML=`<div class="box" style="border-color:#d4a85a"><b>📨 یه قدم آخر:</b><p class="mut" style="margin:6px 0">ارسال خودکار الان در دسترس نیست. متن سفارش رو کپی کن و همراه عکس رسید توی دایرکت یا تلگرام بفرست:</p></div>`;$('#after').style.display='grid'}}
+
 /* ===================== GLOBAL ===================== */
 document.addEventListener('click',e=>{const a=e.target.closest('[data-add]');if(a){cart.push(a.dataset.add);renderCart();toast(itemOf(a.dataset.add).n+' به سبد اضافه شد · برو «سفارش»');return}
   const r=e.target.closest('[data-rm]');if(r){cart.splice(+r.dataset.rm,1);renderCart();return}
@@ -1107,7 +1162,7 @@ $('#form').addEventListener('submit',e=>{e.preventDefault();const v=id=>$('#'+id
   const giftLines=cart.filter(k=>k.startsWith('gf:')).map(k=>{const g=gifts[k.split(':')[2]]||{};return`🎁 کارت هدیه ${k.split(':')[2]} · از: ${g.from||'-'} · برای: ${g.to||'-'}${g.msg?' · پیام: '+g.msg:''}`});
   orderText=`سفارش MRB · کد پیگیری: ${oid}\n${flashOn()&&CONFIG.flash.gift?CONFIG.flash.gift+' (بعد از پرداخت توی دایرکت برات فرستاده می‌شه)\n':''}${cart.map(k=>{const it=itemOf(k);return`— ${it.n} (${toman(it.p)})`}).join('\n')}\nجمع کل: ${toman(tot0)}${cd?`\n🎉 ${cd.label} (${fa(cd.pct)}٪): −${toman(tot0-tot)}\nمبلغ قابل پرداخت: ${toman(tot)}`:''}${flashOn()?`\n${CONFIG.flash.title}: ${fa(CONFIG.flash.pct)}٪ تخفیف پکیج‌ها اعمال شده`:''}${code?`\nکد تخفیف: ${code}${valid.includes(code)?' ✓':' (نامعتبر)'}`:''}${ref?`\nکد معرف: ${ref}${refOK?` ✓ (${fa(CONFIG.referral.pct)}٪ تخفیف برای هر دو نفر)`:' (نامعتبر)'}`:''}${inst?`\nنحوه‌ی پرداخت: ${fa(CONFIG.inst.months)} قسط\n${instPlan(tot).map(x=>`  قسط ${fa(x.i+1)} (${x.date}): ${toman(x.amt)}`).join('\n')}`:'\nنحوه‌ی پرداخت: پیش‌پرداخت طبق قرارداد'}${giftLines.length?'\n'+giftLines.join('\n'):''}\nنام: ${v('f-name')}\nکسب‌وکار: ${v('f-biz')}\nتماس: ${v('f-phone')}${v('f-note')?'\nتوضیحات: '+v('f-note'):''}\nامتیاز وفاداری این خرید: ${fa(pts)}\nشرایط قرارداد همکاری را خواندم و قبول دارم.\nتاریخ: ${new Date().toLocaleDateString('fa-IR')}`;
   lastOrder={name:v('f-name'),biz:v('f-biz'),items:cart.map(k=>itemOf(k).n),tot,inst,oid};
-  $('#out').textContent=orderText;$('#after').style.display='grid';
+  $('#out').textContent=orderText;showPay(lastOrder,orderText,pts);return;
   $('#thanks').innerHTML=`<div class="thanks"><div style="font-size:40px">🙏</div><h3>ممنون که MRB رو انتخاب کردی!</h3><p class="mut">۱) متن سفارش رو کپی کن ۲) مبلغ رو کارت‌به‌کارت کن ۳) متن و عکس رسید رو دایرکت یا تلگرام بفرست.</p>
    <div class="prize" style="margin-top:8px">🎁 هدیه‌ی خرید بعدیت: ${esc(CONFIG.thanksText)}<br><b class="m">${CONFIG.thanksCode}</b><br><button class="btn y sm" style="margin-top:8px" data-copy="${CONFIG.thanksCode}">کپی کد</button></div>
    <p style="margin-top:10px">⭐ با این خرید <b class="gold">${fa(pts)}</b> امتیاز وفاداری می‌گیری.</p>
