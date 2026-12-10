@@ -308,6 +308,16 @@ html[dir=ltr] body{font-family:Montserrat,Vazirmatn,Tahoma,sans-serif}
 .anar .it{position:absolute;font-size:34px;line-height:1;user-select:none}
 .anar .bk{position:absolute;bottom:8px;font-size:46px;transform:translateX(-50%)}
 .ai-badge{display:inline-block;font-size:12px;background:#3ccf8622;color:var(--grn);border:1px solid #3ccf8655;border-radius:10px;padding:1px 8px;margin-inline-start:6px}
+
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tile{display:flex;flex-direction:column;gap:6px;padding:18px 16px;border-radius:20px;background:var(--card,#1a1714);border:1px solid var(--line,#2f2a23);text-decoration:none;color:inherit;transition:.2s}
+.tile:active{transform:scale(.98)}.tile i{font-style:normal;font-size:30px}.tile b{font-size:17px}.tile span{font-size:13px;color:var(--mut,#a89f90)}
+.tile.hot{background:radial-gradient(120% 140% at 100% 0,#3a2c14,#1a1714 65%);border-color:#d4a85a88}
+.fs-f{display:grid;gap:10px}.fs-f input,.fs-f select{width:100%;padding:13px;border-radius:14px;border:1px solid #444;background:#111;color:#fff;font:inherit}
+.fs-out{white-space:pre-wrap;line-height:1.95;background:#0f0d0b;border:1px solid #d4a85a55;border-radius:16px;padding:16px;margin-top:14px;font-size:15px}
+.fs-out h4{margin:0 0 6px;color:var(--gold2,#f0d08c)}.fs-left{display:inline-block;padding:4px 12px;border-radius:999px;background:#2a241c;color:var(--gold2,#f0d08c);font-weight:800;font-size:13px}
+.morel{display:grid;gap:10px}.morel a{display:flex;align-items:center;gap:14px;padding:16px;border-radius:18px;background:var(--card,#1a1714);border:1px solid var(--line,#2f2a23);text-decoration:none;color:inherit}
+.morel a i{font-style:normal;font-size:28px}.morel a b{display:block;font-size:16px}.morel a span{font-size:13px;color:var(--mut,#a89f90)}
 </style>
 </head>
 <body>
@@ -323,7 +333,7 @@ html[dir=ltr] body{font-family:Montserrat,Vazirmatn,Tahoma,sans-serif}
 </div>
 
 <div class="top"><div class="in"><a class="logo" href="#home"><span class="rec"></span><span class="gtxt">MRB</span></a>
-  <div class="tlinks" id="tlinks"><a href="#home">خانه</a><a href="#play">بازی</a><a href="#tools">ابزار</a><a href="#academy">آکادمی</a><a href="#order">سفارش</a><a href="#club">باشگاه</a></div>
+  <div class="tlinks" id="tlinks"><a href="#home">خانه</a><a href="#shop">فروشگاه</a><a href="#about">نمونه‌کار</a><a href="#order">سفارش</a><a href="#more">بیشتر</a></div>
   <a class="lvl" href="#play" aria-label="پروفایل من"><span class="av" id="lvav">M</span><span><small id="lvt">سطح ۱</small><b id="lvx">۰ امتیاز</b></span></a>
   <button class="tbtn" id="langb" aria-label="Language">EN</button><button class="tbtn" id="themeb" aria-label="حالت روشن/تاریک">☀️</button><button class="mus" id="mus" aria-label="موزیک سایت"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M9 18V5l11-2v13" stroke="#fff" stroke-width="2" fill="none"/><circle cx="6" cy="18" r="3" fill="#fff"/><circle cx="17" cy="16" r="3" fill="#fff"/></svg></button></div>
   <div class="promo" id="promo" hidden></div><div class="news" id="news" hidden></div></div>
@@ -362,7 +372,24 @@ html[dir=ltr] body{font-family:Montserrat,Vazirmatn,Tahoma,sans-serif}
   </div></div>
 </div></header>
 <div class="strip"></div>
-<section class="band" id="follow"><div class="in">
+<section class="band" id="hometiles"><div class="in">
+  <div class="tiles">
+    <a class="tile hot" href="#freescn"><i>🎁</i><b>۳ سناریوی رایگان</b><span>برای هر کسب‌وکار و هر موضوعی</span></a>
+    <a class="tile" href="#shop"><i>🛒</i><b>پکیج‌ها و فروشگاه</b><span>پکیج، سناریو، پرامپت</span></a>
+    <a class="tile" href="#about"><i>🎬</i><b>نمونه‌کار و MRB</b><span>کارهامون و داستان ما</span></a>
+    <a class="tile" href="#order"><i>💳</i><b>ثبت سفارش</b><span>پرداخت و رسید همین‌جا</span></a>
+  </div></div></section>
+<section class="band alt-bg" id="freescn"><div class="in">
+  <div class="sec-h"><div><span class="gbadge">رایگان</span><h2>۳ سناریوی رایگان 🎁</h2><p>نوع کسب‌وکارت و موضوع ویدیو رو بنویس؛ یه سناریوی کامل ریلز (هوک، شات‌ها، متن و کپشن) همین الان تحویل بگیر.</p></div></div>
+  <div class="card" style="padding:16px"><div class="fs-f">
+    <input id="fs-biz" placeholder="نوع کسب‌وکارت؟ مثلاً: فرش‌فروشی، کافه، باشگاه، آرایشگاه…">
+    <input id="fs-name" placeholder="اسم کسب‌وکار (اختیاری) مثلاً: فرش مهر">
+    <select id="fs-goal"><option value="intro">🎯 معرفی کسب‌وکار</option><option value="sell">💰 فروش یه محصول یا خدمت</option><option value="bts">🎬 پشت صحنه</option><option value="tip">💡 نکته‌ی آموزشی</option><option value="occ">🍉 مناسبت (یلدا / عید)</option><option value="fun">😂 طنز و ترند</option></select>
+    <input id="fs-topic" placeholder="موضوع یا محصول خاص؟ (اختیاری) مثلاً: فرش دستباف ۱۲ متری">
+    <button class="btn wide" type="button" id="fs-go">✨ سناریومو بساز</button>
+    <div style="text-align:center"><span class="fs-left" id="fs-left"></span></div></div>
+    <div id="fs-res"></div></div>
+</div></section>id="follow"><div class="in">
   <div class="sec-h reveal"><div><span class="gbadge">رایگان</span><h2>فالو کن، <span class="gtxt">هدیه بگیر</span> 🎁</h2><p>پیج MRB رو فالو کن تا یه پرامپت کامل هوش مصنوعی، دسترسی به «سازنده‌ی هوک هوشمند» و ۵۰ امتیاز بگیری.</p></div></div>
   <div class="fol" id="folbox"></div>
 </div></section>
@@ -437,6 +464,17 @@ html[dir=ltr] body{font-family:Montserrat,Vazirmatn,Tahoma,sans-serif}
 </main>
 
 <!-- ================= PLAY ================= -->
+<main class="view" id="v-shop"><section class="band" style="padding-bottom:0"><div class="in"><div class="sec-h"><div><h2>فروشگاه MRB 🛒</h2><p>پکیج‌ها، پکیج دلخواه، سناریو و پرامپت؛ هرچی بخوای همین‌جاست.</p></div></div>
+  <div class="chips sc-row"><a class="chip" href="#packages">📦 پکیج‌ها</a><a class="chip" href="#custom">🧩 پکیج دلخواه</a><a class="chip" href="#scenarios">✍️ سناریو</a><a class="chip" href="#prompts">🤖 پرامپت</a></div></div></section></main>
+<main class="view" id="v-about"><section class="band" style="padding-bottom:0"><div class="in"><div class="sec-h"><div><h2>نمونه‌کار و MRB 🎬</h2><p>کارهایی که کردیم، عددهای واقعی و آدم‌های پشت MRB.</p></div></div></div></section></main>
+<main class="view" id="v-more"><section class="band"><div class="in"><div class="sec-h"><div><h2>بیشتر</h2></div></div><div class="morel">
+  <a href="#tools"><i>🧰</i><div><b>ابزارهای رایگان</b><span>باکس سؤال، هوک‌ساز، تقویم محتوا و…</span></div></a>
+  <a href="#academy"><i>🎓</i><div><b>آکادمی</b><span>آموزش قدم‌به‌قدم اینستاگرام</span></div></a>
+  <a href="#play"><i>🎮</i><div><b>بازی و گردونه</b><span>بازی کن، کد تخفیف ببر</span></div></a>
+  <a href="#club"><i>⭐</i><div><b>باشگاه مشتری‌ها</b><span>امتیاز، پیگیری سفارش، کارت هدیه</span></div></a>
+  <a href="#support"><i>💬</i><div><b>پشتیبانی</b><span>سؤال داری؟ از مربی بپرس</span></div></a>
+  <a href="#reviews"><i>⭐</i><div><b>نظر مشتری‌ها</b><span>نظرت رو بنویس</span></div></a>
+</div></div></section></main>
 <main class="view" id="v-play">
 <section class="band" style="background:radial-gradient(90% 50% at 50% 0%,#2a2010,var(--bg) 70%)"><div class="in">
   <div class="sec-h"><div><span class="gbadge">🎮 ۱۲ بازی · جایزه‌ی واقعی</span><h2 style="font-size:clamp(38px,8vw,58px)">بازی کن، <span class="gtxt">تخفیف ببر!</span></h2><p>امتیاز جمع کن، سطحت رو بالا ببر، مأموریت‌های روزانه رو انجام بده و توی بازی‌ها کد تخفیف خرید سناریو ببر.</p></div></div>
@@ -545,11 +583,10 @@ html[dir=ltr] body{font-family:Montserrat,Vazirmatn,Tahoma,sans-serif}
 
 <nav class="bnav" id="bnav" aria-label="منوی اصلی">
   <a href="#home" data-v="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>خانه</a>
-  <a href="#play" data-v="play"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 11v3M5.5 12.5h3"/><circle cx="16" cy="11.5" r="1" fill="currentColor"/><circle cx="18" cy="13.5" r="1" fill="currentColor"/></svg>بازی<span class="dot" id="pdot" hidden></span></a>
-  <a href="#tools" data-v="tools"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg>ابزار</a>
-  <a href="#academy" data-v="academy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg>آکادمی</a>
+  <a href="#shop" data-v="shop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16l-1.5 12a2 2 0 0 1-2 2h-9a2 2 0 0 1-2-2z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>فروشگاه</a>
+  <a href="#about" data-v="about"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5v5l4.5-2.5z" fill="currentColor"/></svg>نمونه‌کار</a>
   <a href="#order" data-v="order"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6h15l-2 9H8z"/><path d="M6 6L5 3H2"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/></svg>سفارش<span class="dot" id="cdot" hidden></span></a>
-  <a href="#club" data-v="club"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg>باشگاه</a>
+  <a href="#more" data-v="more"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="5" cy="12" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="19" cy="12" r="1.6" fill="currentColor"/></svg>بیشتر<span class="dot" id="pdot" hidden></span></a>
 </nav>
 <div id="toast"></div>
 
@@ -613,10 +650,10 @@ function giftLabel(v){if(v[0]==='a')return'اعتبار '+toman(+v.slice(1));con
   at(2450,()=>{on('i2',false);on('i3');$('#ibrand').classList.add('on')});at(4300,done)}}
 
 /* ===== router (views) ===== */
-const VIEWS=['home','play','tools','academy','order','club'];
+const VIEWS=['home','shop','about','more','play','tools','academy','order','club'];
 function route(){let h=(location.hash||'#home').slice(1);let v=VIEWS.includes(h)?h:null,target=null;
   if(!v){if(h.startsWith('t-')){v='tools';openTool(h.slice(2))}else{const el=document.getElementById(h);if(el){const vw=el.closest('.view');v=vw?vw.id.slice(2):'home';target=el}else v='home'}}
-  $$('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+v));$$('#bnav a,#tlinks a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+v));
+  $$('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+v));{const nv=['play','tools','academy','club'].includes(v)?'more':v;$$('#bnav a,#tlinks a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+nv))}
   if(target)setTimeout(()=>target.scrollIntoView({behavior:'smooth',block:'start'}),60);else window.scrollTo(0,0);
   $$('#v-'+v+' .reveal:not(.vis)').forEach(el=>io?io.observe(el):el.classList.add('vis'))}
 const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');io.unobserve(e.target)}}),{threshold:.12}):null;
@@ -1510,6 +1547,55 @@ $('#v-home').insertAdjacentHTML('afterbegin',`<div style="text-align:center;padd
 $('#tourB').onclick=()=>{let i=0;const o=xov(`<div id="tw" style="text-align:center;min-height:260px"></div><div class="xrow" style="justify-content:center;gap:4px" id="tdots"></div>`);let tm;const draw=()=>{if(!document.body.contains(o))return clearTimeout(tm);const [e,t,d,h]=TOUR[i];$('#tw').innerHTML=`<div style="font-size:70px">${e}</div><h3 class="gtxt" style="font-size:30px">${t}</h3><p>${d}</p>${h?`<a class="btn sm" href="${h}" data-xclose>ببین</a>`:''}`;$('#tdots').innerHTML=TOUR.map((_,k)=>`<span style="width:${k===i?24:8}px;height:6px;border-radius:3px;background:${k<=i?'var(--gold)':'var(--line)'};display:inline-block;transition:.3s"></span>`).join('');tm=setTimeout(()=>{i=(i+1)%TOUR.length;draw()},6000)};$('#tw').onclick=()=>{clearTimeout(tm);i=(i+1)%TOUR.length;draw()};draw()};
 
 }
+
+/* ===================== SPLIT HOME INTO PAGES ===================== */
+{const mv=(ids,view,after)=>{const V=document.getElementById(view);ids.forEach(id=>{const e=document.getElementById(id);if(e)(after?V.insertBefore(e,V.firstChild):V.appendChild(e))})};
+ mv(['packages','custom','scenarios','prompts'],'v-shop');
+ mv(['work','reelphone','story','why','team','bts','studio','industry'],'v-about');
+ mv(['news2','challenge7','follow','qboxs'],'v-tools',true);
+ const H=document.getElementById('v-home');['numbers','reviews'].forEach(id=>{const e=document.getElementById(id);if(e)H.appendChild(e)});
+ const cta=document.createElement('section');cta.className='band';cta.innerHTML='<div class="in" style="text-align:center"><h2>آماده‌ای ریلزت فروش بیاره؟</h2><p class="mut">پکیج مناسبت رو انتخاب کن یا اول یه سناریوی رایگان بگیر.</p><div class="cta" style="justify-content:center"><a class="btn" href="#packages">دیدن پکیج‌ها</a><a class="btn alt" href="#freescn">🎁 سناریوی رایگان</a></div></div>';H.appendChild(cta);}
+
+/* ===================== FREE SCENARIOS (3 per device) ===================== */
+{const LIM=3,KEY='mrb_freescn';
+ const pick=(a,seed)=>a[Math.abs(seed)%a.length];
+ const G={
+  intro:{t:'معرفی',hooks:[(b,n,t)=>`توی ساری یه ${b} هست که هنوز خیلیا نمی‌شناسنش…`,(b,n,t)=>`اگه دنبال یه ${b} خوب توی ساری می‌گردی، ۱۰ ثانیه وقت بذار.`,(b,n,t)=>`۳ تا دلیل که چرا مشتری‌های ${n} دوباره برمی‌گردن 👀`],
+   shots:(b,n,t)=>[`نمای نزدیک از تابلو یا ورودی ${n} (۲ ثانیه)`,`راه رفتن دوربین از در ورودی به داخل، آروم و نرم`,`کلوزآپ از ${t||'محصول یا خدمت اصلی'} با نور خوب`,`صورت خودت یا یکی از همکارها که به دوربین لبخند می‌زنه`,`یه مشتری راضی (یا دست مشتری موقع تحویل گرفتن)`,`نمای باز از کل فضا + اسم ${n} روی صفحه`],
+   text:(b,n,t)=>[`ما ${n} هستیم؛ یه ${b} توی ساری.`,`کار ما فقط فروختن نیست؛ ${t?t+' رو':'هر چیزی رو'} طوری انتخاب می‌کنیم که خودمون هم بخریمش.`,`اگه یه بار بیای، می‌فهمی چرا مشتری‌هامون رفیقمون شدن.`],
+   cta:(b,n)=>`آدرس توی بیوئه؛ برای مشاوره‌ی رایگان دایرکت بده 📩`},
+  sell:{t:'فروش',hooks:[(b,n,t)=>`این ${t||'محصول'} رو قبل از اینکه تموم بشه ببین 👀`,(b,n,t)=>`چرا همه این روزا سراغ ${t||'این محصول'} ما رو می‌گیرن؟`,(b,n,t)=>`قبل از خرید ${t||'این محصول'}، این ۳ نکته رو بدون ❗`],
+   shots:(b,n,t)=>[`کلوزآپ سریع از ${t||'محصول'} (۱ ثانیه، با صدای ووش)`,`دست که ${t||'محصول'} رو برمی‌داره یا لمس می‌کنه`,`۳ نمای نزدیک از جزئیات و کیفیت (هر کدوم ۱ ثانیه)`,`مقایسه‌ی قبل/بعد یا کنار یه نمونه‌ی معمولی`,`محصول توی استفاده‌ی واقعی (خونه، دست مشتری…)`,`نمای آخر: محصول + قیمت یا «موجودی محدود» روی صفحه`],
+   text:(b,n,t)=>[`${t||'این محصول'} رو ببین؛ این کیفیت رو کم پیدا می‌کنی.`,`نکته‌ی ۱: جنسش رو از نزدیک ببین. نکته‌ی ۲: ضمانت داره. نکته‌ی ۳: قیمتش منصفانه‌ست.`,`تعدادش محدوده؛ اگه می‌خوای، زودتر خبر بده.`],
+   cta:(b,n)=>`برای قیمت و موجودی، کلمه‌ی «قیمت» رو کامنت کن 👇`},
+  bts:{t:'پشت صحنه',hooks:[(b,n,t)=>`هیچ‌وقت ندیدی پشت صحنه‌ی یه ${b} چه خبره…`,(b,n,t)=>`یه روز کامل توی ${n}، توی ۳۰ ثانیه ⏱`,(b,n,t)=>`این قسمت از کارمون رو هیچ مشتری‌ای نمی‌بینه 🤫`],
+   shots:(b,n,t)=>[`ساعت یا باز کردن در صبح (تایم‌لپس)`,`آماده کردن ${t||'کار و محصولات'}، دست‌ها از نزدیک`,`یه لحظه‌ی خنده‌دار یا واقعی بین همکارها`,`جزئیاتی که مشتری نمی‌بینه (تمیزکاری، بسته‌بندی، کنترل کیفیت)`,`اولین مشتری روز`,`بستن در شب + متن «فردا هم منتظرتیم»`],
+   text:(b,n,t)=>[`صبح ${n} از اینجا شروع می‌شه…`,`قبل از اینکه چیزی به دست تو برسه، چند بار چکش می‌کنیم.`,`این‌ها رو نمی‌بینی، ولی فرقش رو حس می‌کنی.`],
+   cta:(b,n)=>`دوست داری قسمت بعدی چی رو نشونت بدیم؟ کامنت کن 👇`},
+  tip:{t:'آموزشی',hooks:[(b,n,t)=>`۹۰٪ آدما موقع ${t||'انتخاب یه '+b} این اشتباه رو می‌کنن ❌`,(b,n,t)=>`یه ترفند که هیچ ${b}ی بهت نمی‌گه…`,(b,n,t)=>`قبل از ${t||'خرید'}، این ویدیو رو سیو کن 📌`],
+   shots:(b,n,t)=>[`صورت خودت، مستقیم به دوربین، جمله‌ی هوک`,`نشون دادن اشتباه رایج (با ❌ روی صفحه)`,`نشون دادن کار درست (با ✅ روی صفحه)`,`کلوزآپ از جزئیاتی که فرق رو نشون می‌ده`,`نکته‌ی آخر، با متن درشت روی صفحه`,`دوباره صورت خودت + دعوت به سیو`],
+   text:(b,n,t)=>[`اشتباه رایج: فقط به قیمت نگاه می‌کنن.`,`کار درست: اول کیفیت و جزئیات رو چک کن، بعد قیمت رو مقایسه کن.`,`ما توی ${n} همیشه قبل از خرید همین رو به مشتری‌ها می‌گیم.`],
+   cta:(b,n)=>`سیوش کن که یادت نره؛ سؤال داشتی کامنت کن 📌`},
+  occ:{t:'مناسبت',hooks:[(b,n,t)=>`امسال یلدا یه چیزی کم داری… 🍉`,(b,n,t)=>`هدیه‌ی این مناسبتت رو هنوز انتخاب نکردی؟ 🎁`,(b,n,t)=>`یلدای امسال رو با ${n} خاص کن ✨`],
+   shots:(b,n,t)=>[`نمای گرم با انار، هندونه، شمع یا تزئینات مناسبت`,`${t||'محصول'} وسط فضای مناسبتی، نور گرم`,`دست‌هایی که ${t||'محصول'} رو کادو می‌کنن`,`خانواده یا دوستا که دور هم جمع شدن (یا نمادش)`,`متن تخفیف یا هدیه‌ی مناسبتی روی صفحه`,`لوگوی ${n} + «تا شب یلدا»`],
+   text:(b,n,t)=>[`طولانی‌ترین شب سال، بهترین بهونه برای دور هم بودنه.`,`${t?t+' ما':'محصولات ما'} می‌تونه بخشی از این خاطره باشه.`,`فقط تا شب یلدا، یه هدیه‌ی ویژه برات کنار گذاشتیم.`],
+   cta:(b,n)=>`برای دیدن پیشنهاد یلدا دایرکت بده 🍉`},
+  fun:{t:'طنز',hooks:[(b,n,t)=>`مشتری‌ها وقتی وارد یه ${b} می‌شن: انتظار 😎 / واقعیت 😂`,(b,n,t)=>`انواع مشتری‌های یه ${b}؛ تو کدومی؟ 😂`,(b,n,t)=>`وقتی مشتری می‌گه «فقط دارم نگاه می‌کنم» 🙃`],
+   shots:(b,n,t)=>[`متن روی صفحه: «انتظار» + یه صحنه‌ی خیلی رسمی و جدی`,`متن: «واقعیت» + همون صحنه با یه اتفاق خنده‌دار`,`تیپ ۱ مشتری (یکی از همکارها بازی کنه)`,`تیپ ۲ و ۳ مشتری (سریع پشت هم)`,`عکس‌العمل خنده‌دار خودت به دوربین`,`نمای آخر: ${t||'محصول'} + «ولی آخرش همه راضی می‌رن»`],
+   text:(b,n,t)=>[`(بدون صدا یا با یه صدای ترند)`,`فقط متن روی صفحه و حرکات خنده‌دار؛ موزیک ترند روش بذار.`,`آخرش یه جمله‌ی کوتاه: «ولی ${n} همه رو راضی می‌کنه 😎»`],
+   cta:(b,n)=>`کسی که این شکلیه رو تگ کن 😂👇`}
+ };
+ const left=()=>Math.max(0,LIM-(store.get(KEY,[]).length));
+ const drawLeft=()=>{const l=left();$('#fs-left').textContent=l?`${fa(l)} سناریوی رایگان باقی مونده`:'سناریوهای رایگانت تموم شد'};
+ const fsText=(o)=>`🎬 سناریوی ریلز · ${o.gt}\n\n🪝 هوک (۳ ثانیه‌ی اول):\n«${o.hook}»\n\n🎥 شات‌ها:\n${o.shots.map((x,i)=>`${fa(i+1)}. ${x}`).join('\n')}\n\n🎙 متن / ویس:\n${o.text.map(x=>'— '+x).join('\n')}\n\n📣 دعوت به اقدام:\n${o.cta}\n\n✍️ کپشن پیشنهادی:\n${o.hook}\n${o.text[0]}\n${o.cta}\n\n#ساری #${o.b.replace(/\s+/g,'_')} #${o.n.replace(/\s+/g,'_')}\n\n⏱ طول پیشنهادی: ۲۰ تا ۳۰ ثانیه · موزیک ترند و آروم\n— ساخته‌شده با MRB Studio`;
+ function show(o){const t=fsText(o);$('#fs-res').innerHTML=`<div class="fs-out" id="fs-txt"></div><div class="cta" style="margin-top:10px"><button class="btn y sm" type="button" id="fs-copy">📋 کپی سناریو</button><a class="btn alt sm" href="#scenarios">✍️ سناریوی اختصاصی حرفه‌ای</a></div>`;$('#fs-txt').textContent=t;$('#fs-copy').onclick=()=>copy(t);$('#fs-res').scrollIntoView({behavior:'smooth',block:'start'})}
+ $('#fs-go').onclick=()=>{const b=$('#fs-biz').value.trim();if(!b){toast('اول نوع کسب‌وکارت رو بنویس');$('#fs-biz').focus();return}
+  const used=store.get(KEY,[]);if(used.length>=LIM){$('#fs-res').innerHTML=`<div class="fs-out" style="text-align:center"><div style="font-size:40px">🎁</div><h4>۳ سناریوی رایگانت رو گرفتی!</h4><p class="mut">برای سناریوهای بیشتر، یه سناریوی اختصاصی فقط برای کسب‌وکار خودت سفارش بده؛ ${toman(CONFIG.prices.customScn)}.</p><button class="btn" type="button" id="fs-buy">سفارش سناریوی اختصاصی</button></div>`;$('#fs-buy').onclick=()=>{cart.push('cx:'+encodeURIComponent(b));renderCart();location.hash='#order'};return}
+  const n=$('#fs-name').value.trim()||b,t=$('#fs-topic').value.trim(),gk=$('#fs-goal').value,g=G[gk];
+  const seed=used.length+b.length+t.length;
+  const o={b,n,gt:g.t+' · '+b,hook:pick(g.hooks,seed)(b,n,t),shots:g.shots(b,n,t),text:g.text(b,n,t),cta:g.cta(b,n)};
+  used.push({b,gk,t:Date.now()});store.set(KEY,used);drawLeft();show(o);try{sfx.win()}catch(e){}};
+ drawLeft();}
 
 addEventListener('hashchange',route);
 drawTop();drawProfile();drawMissions();drawWheelSt();drawLB();drawAcad();rmGame();route();
