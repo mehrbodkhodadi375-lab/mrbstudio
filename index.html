@@ -174,7 +174,7 @@ addEventListener('load',()=>MRBAPI.hit());addEventListener('hashchange',()=>MRBA
 
 <header class="top" id="top"><div class="in">
  <a class="logo lat" href="#"><i></i>MRB</a>
- <nav class="nav"><a href="#services">خدمات</a><a href="#packages">پکیج‌ها</a><a href="#web">طراحی سایت</a><a href="#work">نمونه‌کار</a><a href="#faq">سؤالات</a></nav>
+ <nav class="nav"><a href="#services">خدمات</a><a href="#packages">پکیج‌ها</a><a href="#web">طراحی سایت</a><a href="#work">نمونه‌کار</a><a href="#books">جزوه‌ها</a><a href="#faq">سؤالات</a></nav>
  <div class="sp"></div>
  <a class="btn o" href="hub.html">همه‌ی امکانات</a>
  <a class="btn p" href="#start">شروع همکاری</a>
@@ -254,7 +254,7 @@ addEventListener('load',()=>MRBAPI.hit());addEventListener('hashchange',()=>MRBA
    <li>پنل مدیریت برای تغییر قیمت و محصول بدون دست زدن به کد</li>
    <li>میزبانی رایگان، اتصال به ربات تلگرام یا بله و آموزش کامل</li>
   </ul>
-  <div class="price rv"><b id="webp">۸٬۵۰۰٬۰۰۰</b><span>تومان · هر طراحی</span></div>
+  <div class="price rv"><b id="webp">۵٬۵۰۰٬۰۰۰</b><span>تومان · هر طراحی</span></div>
   <div class="rv" style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn p" href="hub.html?add=web#order" id="webBuy">سفارش طراحی سایت</a><a class="btn o" href="#start">اول مشاوره</a></div>
  </div>
  <div class="shots rv" id="shots">
@@ -286,6 +286,15 @@ addEventListener('load',()=>MRBAPI.hit());addEventListener('hashchange',()=>MRBA
  </div>
 </div></section>
 
+<!-- BOOKS -->
+<section id="books" style="padding-top:20px"><div class="in">
+ <span class="tag rv">جدید · جزوه‌های آموزشی</span>
+ <h2 class="rv">خودت یاد بگیر، <span class="gt">خودت اجرا کن</span></h2>
+ <p class="lead rv">۱۰ جزوه‌ی کاربردی اینستاگرام برای کسب‌وکارها؛ از برند پوزیشن تا فروش مناسبتی. از ۴۹۹ هزار تومان.</p>
+ <div class="trust" id="bkl"></div>
+ <div class="more rv"><a href="hub.html#books">دیدن هر ۱۰ جزوه ←</a></div>
+</div></section>
+
 <!-- FAQ -->
 <section id="faq" style="padding-top:20px"><div class="in">
  <span class="tag rv">سؤالات پرتکرار</span>
@@ -313,7 +322,7 @@ addEventListener('load',()=>MRBAPI.hit());addEventListener('hashchange',()=>MRBA
 
 <footer class="foot"><div class="in">
  <a class="logo lat" href="#"><i></i>MRB</a>
- <div class="fl"><a href="hub.html#packages">همه‌ی پکیج‌ها</a><a href="hub.html#photo">عکاسی و ویدیو</a><a href="hub.html#contract">قرارداد آنلاین</a><a href="hub.html#free">۳ سناریوی رایگان</a><a href="hub.html#tools">ابزارهای رایگان</a><a href="hub.html#academy">آکادمی</a><a href="hub.html#hub">مسابقه و سرگرمی</a></div>
+ <div class="fl"><a href="hub.html#packages">همه‌ی پکیج‌ها</a><a href="hub.html#photo">عکاسی و ویدیو</a><a href="hub.html#contract">قرارداد آنلاین</a><a href="hub.html#books">جزوه‌های آموزشی</a><a href="hub.html#free">۳ سناریوی رایگان</a><a href="hub.html#tools">ابزارهای رایگان</a><a href="hub.html#academy">آکادمی</a><a href="hub.html#hub">مسابقه و سرگرمی</a></div>
  <div>Make Reels Better · ساری · اینستاگرام <a href="https://instagram.com/mrb.studio13">@mrb.studio13</a> · تلگرام <a href="https://t.me/MRBStudioBot">@MRBStudioBot</a></div>
 </div></footer>
 
@@ -360,7 +369,8 @@ function render(D){const P=(D&&D.packages)||[],get=id=>P.find(x=>x.id===id);
  $('#pkgs').innerHTML=L.map((p,i)=>`<div class="pk rv on ${i===1?'hl':''}">${p.star?`<span class="bd">${p.star}</span>`:''}<h3>${p.fa}<small>${p.n}</small></h3><div class="nm">${(p.big||[]).slice(0,3).map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join('')}</div><ul>${(p.items||[]).map(x=>`<li>${x}</li>`).join('')}</ul><div class="pp">${toman(p.p)} <small>/ ماهانه</small></div><a class="btn ${i===1?'p':'o'}" href="hub.html?add=${p.id}#order">انتخاب ${p.fa}</a></div>`).join('');
  const min=g=>{const a=P.filter(g).map(x=>x.p).filter(Boolean);return a.length?Math.min(...a):0};
  const r=min(x=>x.g==='main'),m=min(x=>x.g==='media');if(r)$('#pr-reels').textContent='از '+toman(r);if(m)$('#pr-media').textContent='از '+toman(m);
- const w=get('web');$('#pr-web').textContent=toman(w?w.p:8500000);$('#webp').textContent=fa(w?w.p:8500000);
+ const w=get('web');$('#pr-web').textContent=toman(w?w.p:5500000);$('#webp').textContent=fa(w?w.p:5500000);
+ {const bk=P.filter(x=>x.g==='edu'),f=['bk8','bk1','bk10'].map(id=>bk.find(x=>x.id===id)).filter(Boolean);$('#bkl').innerHTML=f.map(p=>`<a class="tr" href="hub.html?add=${p.id}#order" style="text-decoration:none;display:block"><i>📚</i><b>${p.fa}</b><span>${p.d}</span><div style="margin-top:10px;font-weight:800;color:var(--gold2)">${toman(p.p)}</div></a>`).join('')}
  const pt=(D&&D.partner)||[];$('#pr-pct').textContent=(pt.length?'از '+fa(Math.min(...pt.map(x=>x.pct)))+'٪ سود':'از ۵٪ سود')+' + ۱٫۵ میلیون پیش‌پرداخت'}
 render(null);
 fetch('data.json?v='+Date.now()).then(r=>r.ok?r.json():null).then(d=>{if(d)render(d)}).catch(()=>{});

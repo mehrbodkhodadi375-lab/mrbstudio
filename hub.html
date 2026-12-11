@@ -476,7 +476,7 @@ html[dir=ltr] body{font-family:Montserrat,Vazirmatn,Tahoma,sans-serif}
 
 <!-- ================= PLAY ================= -->
 <main class="view" id="v-shop"><section class="band" style="padding-bottom:0"><div class="in"><div class="sec-h"><div><h2>فروشگاه MRB 🛒</h2><p>پکیج‌ها، پکیج دلخواه، سناریو و پرامپت؛ هرچی بخوای همین‌جاست.</p></div></div>
-  <div class="chips sc-row"><a class="chip" href="#packages">📦 پکیج‌ها</a><a class="chip" href="#photo">◉ عکاسی و ویدیو</a><a class="chip" href="#partner">% درصدی</a><a class="chip" href="#contract">✍ قرارداد</a><a class="chip" href="#custom">🧩 پکیج دلخواه</a><a class="chip" href="#scenarios">✍️ سناریو</a><a class="chip" href="#prompts">🤖 پرامپت</a></div></div></section></main>
+  <div class="chips sc-row"><a class="chip" href="#packages">📦 پکیج‌ها</a><a class="chip" href="#photo">◉ عکاسی و ویدیو</a><a class="chip" href="#partner">% درصدی</a><a class="chip" href="#contract">✍ قرارداد</a><a class="chip" href="#books">📚 جزوه‌ها</a><a class="chip" href="#custom">🧩 پکیج دلخواه</a><a class="chip" href="#scenarios">✍️ سناریو</a><a class="chip" href="#prompts">🤖 پرامپت</a></div></div></section></main>
 <main class="view" id="v-about"><section class="band" style="padding-bottom:0"><div class="in"><div class="sec-h"><div><h2>نمونه‌کار و MRB 🎬</h2><p>کارهایی که کردیم، عددهای واقعی و آدم‌های پشت MRB.</p></div></div></div></section></main>
 <main class="view" id="v-more"><section class="band"><div class="in"><div class="sec-h"><div><h2>بیشتر</h2></div></div><div class="morel">
   <a href="#free"><i>✦</i><div><b>۳ سناریوی رایگان</b><span>سناریوی کامل ریلز، همین الان</span></div></a>
@@ -546,6 +546,11 @@ html[dir=ltr] body{font-family:Montserrat,Vazirmatn,Tahoma,sans-serif}
   <div class="card ctcard" id="ctbody"></div>
 </div></section>
 </main>
+<main class="view" id="v-books"><section class="band ph-hero"><div class="in">
+  <span class="gbadge">جزوه‌های آموزشی MRB</span>
+  <h2>یاد بگیر، خودت <span class="gtxt">اجرا کن</span></h2>
+  <p class="mut">جزوه‌های کاربردی اینستاگرام برای کسب‌وکارها، با مثال‌های واقعی از کارهای MRB. فایل PDF بعد از تأیید پرداخت برات فرستاده می‌شه.</p>
+</div></section><section class="band" style="padding-top:0"><div class="in"><div class="phgrid" id="bkgrid"></div></div></section></main>
 <main class="view" id="v-play">
 <section class="band" style="background:radial-gradient(90% 50% at 50% 0%,#2a2720,var(--bg) 70%)"><div class="in">
   <div class="sec-h"><div><span class="gbadge">🎮 ۱۲ بازی · جایزه‌ی واقعی</span><h2 style="font-size:clamp(38px,8vw,58px)">بازی کن، <span class="gtxt">تخفیف ببر!</span></h2><p>امتیاز جمع کن، سطحت رو بالا ببر، مأموریت‌های روزانه رو انجام بده و توی بازی‌ها کد تخفیف خرید سناریو ببر.</p></div></div>
@@ -729,10 +734,10 @@ function giftLabel(v){if(v[0]==='a')return'اعتبار '+toman(+v.slice(1));con
   at(2450,()=>{on('i2',false);on('i3');$('#ibrand').classList.add('on')});at(4300,done)}}
 
 /* ===== router (views) ===== */
-const VIEWS=['home','shop','about','more','play','tools','academy','order','club','free','photo','partner','contract','panel','studio','hub','team'];
+const VIEWS=['home','shop','about','more','play','tools','academy','order','club','free','photo','partner','contract','panel','studio','hub','team','books'];
 function route(){let h=(location.hash||'#home').slice(1);let v=VIEWS.includes(h)?h:null,target=null;
   if(!v){if(h.startsWith('t-')){v='tools';openTool(h.slice(2))}else{const el=document.getElementById(h);if(el){const vw=el.closest('.view');v=vw?vw.id.slice(2):'home';target=el}else v='home'}}
-  $$('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+v));{const nv=['play','tools','academy','club'].includes(v)?'more':['photo','partner','contract'].includes(v)?'shop':v==='free'?'home':['panel','studio','hub','team'].includes(v)?'more':v;$$('#bnav a,#tlinks a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+nv))}
+  $$('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+v));{const nv=['play','tools','academy','club'].includes(v)?'more':['photo','partner','contract'].includes(v)?'shop':v==='free'?'home':['panel','studio','hub','team'].includes(v)?'more':v==='books'?'shop':v;$$('#bnav a,#tlinks a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+nv))}
   if(target)setTimeout(()=>target.scrollIntoView({behavior:'smooth',block:'start'}),60);else window.scrollTo(0,0);
   $$('#v-'+v+' .reveal:not(.vis)').forEach(el=>io?io.observe(el):el.classList.add('vis'))}
 const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');io.unobserve(e.target)}}),{threshold:.12}):null;
@@ -2004,6 +2009,7 @@ $('#v-more .morel').outerHTML=`<div class="mgrp">
  <a href="#partner"><i>%</i><div><b>قرارداد درصدی</b><span>سهم از سود</span></div></a>
  <a href="#contract"><i>✍</i><div><b>قرارداد آنلاین</b><span>امضا و ویدیوی تأیید</span></div></a></div>
 <h4>ابزار و آموزش</h4><div class="morel">
+ <a href="#books"><i>📚</i><div><b>جزوه‌های آموزشی</b><span>۱۰ جزوه‌ی کاربردی اینستاگرام</span></div></a>
  <a href="#studio"><i>▣</i><div><b>استودیوی ساخت محتوا</b><span>کاور، استوری، کراپ، متن روی ویدیو</span></div></a>
  <a href="#free"><i>✦</i><div><b>۳ سناریوی رایگان</b><span>سناریوی کامل ریلز</span></div></a>
  <a href="#tools"><i>⚒</i><div><b>ابزارهای رایگان</b><span>هوک‌ساز، تقویم محتوا و…</span></div></a>
@@ -2227,6 +2233,9 @@ drawPanel();studio();hub();team();
 }
 
 {const a=new URLSearchParams(location.search).get('add');if(a&&PK.find(x=>x.id===a)){cart.push('pk:'+a);renderCart();history.replaceState(null,'',location.pathname+location.hash);setTimeout(()=>toast(PK.find(x=>x.id===a).fa+' به سفارش اضافه شد ✓'),600)}}
+/* ===== books ===== */
+{const draw=()=>{const L=PK.filter(p=>p.g==='edu');const el=document.getElementById('bkgrid');if(!el)return;
+ el.innerHTML=L.length?L.map((p,i)=>`<div class="pc2 m-${['story','photo','video','combo'][i%4]}${p.star?' star':''}">${p.star?`<span class="rib">${p.star}</span>`:''}<div class="ico">📚</div><h3>${p.fa}<small>${p.n}</small></h3><div class="mut" style="font-size:14px">${p.d}</div><div class="nums">${(p.big||[]).map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join('')}</div><ul>${(p.items||[]).map(x=>`<li>${x}</li>`).join('')}</ul><div class="pr">${toman(p.p)}</div><div class="acts"><button class="btn" data-add="pk:${p.id}">خرید جزوه</button></div></div>`).join(''):'<div class="mut">جزوه‌ها به‌زودی.</div>'};draw()}
 addEventListener('hashchange',route);
 drawTop();drawProfile();drawMissions();drawWheelSt();drawLB();drawAcad();rmGame();route();
 }
