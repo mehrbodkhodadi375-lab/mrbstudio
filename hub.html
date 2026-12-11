@@ -531,7 +531,7 @@ html[dir=ltr] body{font-family:Montserrat,Vazirmatn,Tahoma,sans-serif}
   </div>
   <div class="card how">
     <h3>چطوری کار می‌کنه؟</h3>
-    <ol><li>قرارداد رو آنلاین امضا می‌کنی و یه ویدیوی کوتاه تأیید می‌گیری.</li><li>یه کد تخفیف یا کلمه‌ی رمز اختصاصی (مثلاً «MRB») برای فروش‌های پیج می‌سازیم.</li><li>ما محتوا رو می‌سازیم و منتشر می‌کنیم.</li><li>تا ۵ام هر ماه گزارش فروش‌های با کد رو می‌فرستی؛ تا ۱۰ام سهم تسویه می‌شه.</li></ol>
+    <ol><li>قرارداد رو آنلاین امضا می‌کنی، یه ویدیوی کوتاه تأیید می‌گیری و <b>۱٬۵۰۰٬۰۰۰ تومان پیش‌پرداخت</b> (یک‌بار) واریز می‌کنی.</li><li>یه کد تخفیف یا کلمه‌ی رمز اختصاصی (مثلاً «MRB») برای فروش‌های پیج می‌سازیم.</li><li>ما محتوا رو می‌سازیم و منتشر می‌کنیم.</li><li>تا ۵ام هر ماه گزارش فروش‌های با کد رو می‌فرستی؛ تا ۱۰ام سهم تسویه می‌شه.</li></ol>
     <p class="mut" style="margin:0">حداقل مدت قرارداد درصدی ۳ ماهه، چون محتوا زمان می‌بره تا جواب بده.</p>
   </div>
 </div></section>
@@ -1837,7 +1837,7 @@ drawPH();window.drawPH=drawPH;
 
 /* partner */
 const PT=CONFIG.partner;
-$('#ptgrid').innerHTML=PT.map(p=>card(p,`<div class="pr">${fa(p.pct)}٪ <small>از سود فروش پیج</small>${p.base?`<div style="font-size:14px;font-weight:400" class="mut">+ پایه‌ی ماهانه ${toman(p.base)}</div>`:''}</div><div class="acts"><a class="btn" href="#contract" data-ct="${p.id}">شروع قرارداد</a></div>`)).join('');
+$('#ptgrid').innerHTML=PT.map(p=>card(p,`<div class="pr">${fa(p.pct)}٪ <small>از سود فروش پیج</small>${p.base?`<div style="font-size:14px;font-weight:400" class="mut">+ پایه‌ی ماهانه ${toman(p.base)}</div>`:''}<div style="font-size:14px;font-weight:400" class="mut">+ پیش‌پرداخت ${toman(p.upfront??1500000)} (یک‌بار، اول کار)</div></div><div class="acts"><a class="btn" href="#contract" data-ct="${p.id}">شروع قرارداد</a></div>`)).join('');
 const num=v=>+String(v).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[^\d]/g,'')||0;
 function drawPC(){const v=num($('#pc-in').value);$('#pc-res').innerHTML=v?PT.map(p=>`<div><span>${p.fa}</span><b>${toman(Math.round((v*p.pct/100+p.base)/1e4)*1e4)}</b></div>`).join('')+'<div class="mut" style="background:none;padding:0 2px;font-size:12.5px">عدد بالا یعنی سهم MRB در ماه (پایه + درصد)؛ بقیه‌ی سود مال خودته.</div>':''}
 $('#pc-in').addEventListener('input',drawPC);
@@ -1854,7 +1854,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('.fopts button');
 /* ===================== CONTRACT ===================== */
 const CT={step:0,type:'',d:{},sig:'',vid:null,vidType:'',ok:false};
 const ALLC=()=>[...PK.map(p=>({id:p.id,kind:'fixed',grp:p.g,n:p.n,fa:p.fa,price:p.p,inc:[...(p.big||[]).map(([a,b])=>a==='✓'?b:a+' '+b),...(p.items||[])],sub:p.g==='sub'})),
- ...PT.map(p=>({id:p.id,kind:'pct',grp:'pct',n:p.n,fa:p.fa,pct:p.pct,base:p.base,inc:p.inc}))];
+ ...PT.map(p=>({id:p.id,kind:'pct',grp:'pct',n:p.n,fa:p.fa,pct:p.pct,base:p.base,upfront:p.upfront??1500000,inc:p.inc}))];
 const GRN={main:'پکیج‌های ریلز',remote:'بدون فیلم‌برداری',sub:'اشتراکی',special:'ویژه',media:'عکاسی و ویدیو',pct:'درصدی'};
 const jdate=d=>{try{return new Intl.DateTimeFormat('fa-IR-u-ca-persian',{year:'numeric',month:'long',day:'numeric'}).format(d)}catch(e){return d.toLocaleDateString('fa-IR')}};
 const STN=['اطلاعات','متن قرارداد','امضا','ویدیوی تأیید','ارسال'];
@@ -1867,6 +1867,7 @@ function clauses(c,d){const m=+d.months||1,city=d.city||CONFIG.ownerCity;const L
  if(c.kind==='fixed'){const A=amount(c,d);L.push(['مبلغ و پرداخت',`مبلغ کل قرارداد <b>${toman(A)}</b> است. ۵۰٪ (${toman(Math.round(A/2))}) قبل از شروع کار و ۵۰٪ باقی‌مونده بعد از تحویل نیمی از محتوا پرداخت می‌شه. پرداخت کارت‌به‌کارت با ارسال رسید انجام می‌شه.`])}
  else{L.push(['سهم MRB (قرارداد درصدی)',`MRB <b>${fa(c.pct)}٪ از سود خالص</b> فروش‌هایی رو می‌بره که از طریق پیج اینستاگرام و محتوای MRB انجام می‌شن${c.base?`، به‌علاوه‌ی هزینه‌ی پایه‌ی ماهانه‌ی <b>${toman(c.base)}</b>`:''}.<br>سود خالص یعنی قیمت فروش منهای قیمت تمام‌شده‌ی همون محصول.`]);
   L.push(['ثبت فروش و تسویه',`فروش‌های پیج با کد تخفیف یا کلمه‌ی رمز اختصاصی MRB، لینک اختصاصی یا پیام دایرکت ثبت می‌شن. کارفرما تا ۵ام هر ماه گزارش فروش ماه قبل رو همراه فاکتورها به MRB می‌ده و سهم MRB تا ۱۰ام همون ماه تسویه می‌شه. MRB حق داره گزارش فروش‌های مربوط به پیج رو ببینه.`]);
+  L.push(['پیش‌پرداخت',`کارفرما قبل از شروع کار <b>${toman(c.upfront??1500000)}</b> پیش‌پرداخت (یک‌بار) کارت‌به‌کارت می‌کنه. این مبلغ بابت شروع کار و تولید محتوای اوله و برگشت داده نمی‌شه.`]);
   L.push(['حداقل مدت',`حداقل مدت قرارداد درصدی ۳ ماهه${m<3?' و مدت این قرارداد ۳ ماه در نظر گرفته می‌شه':''}.`])}
  if(c.grp==='media')L.push(['جلسات عکاسی و فیلم‌برداری','زمان جلسه‌ها با هماهنگی دو طرف تعیین می‌شه. فایل‌های نهایی حداکثر ۷ روز بعد از هر جلسه تحویل داده می‌شن.']);
  L.push(['تعهدات MRB','تحویل محتوا طبق برنامه‌ی توافق‌شده؛ تا ۲ بار اصلاح رایگان برای هر محتوا؛ محرمانه نگه داشتن اطلاعات کسب‌وکار کارفرما.']);

@@ -216,7 +216,7 @@ addEventListener('load',()=>MRBAPI.hit());addEventListener('hashchange',()=>MRBA
   <a class="sv rv" href="#packages" style="--a:var(--gold)"><div class="ic">▶</div><h3>ریلز و تولید محتوا</h3><p>ایده، سناریو با هوک سه‌ثانیه‌ای، فیلم‌برداری، ادیت و کاور؛ ماهانه و منظم.</p><div class="pr" id="pr-reels"></div></a>
   <a class="sv rv" href="hub.html#photo" style="--a:var(--c1)"><div class="ic">◉</div><h3>عکاسی، ویدیو و استوری</h3><p>عکس محصول، ویدیوگرافی و پکیج‌های استوری؛ از ۱۵ تا ۹۰ استوری در ماه.</p><div class="pr" id="pr-media"></div></a>
   <a class="sv new rv" href="#web" style="--a:var(--c2)"><div class="ic">⌘</div><h3>طراحی سایت</h3><p>سایت حرفه‌ای فروشگاهی یا معرفی، مخصوص موبایل، با سفارش آنلاین و پنل مدیریت.</p><div class="pr" id="pr-web"></div></a>
-  <a class="sv rv" href="hub.html#partner" style="--a:var(--c3)"><div class="ic">%</div><h3>قرارداد درصدی</h3><p>به‌جای پرداخت یکجا، درصدی از سود فروش‌هایی که از پیج میاد سهم ما می‌شه.</p><div class="pr" id="pr-pct"></div></a>
+  <a class="sv rv" href="hub.html#partner" style="--a:var(--c3)"><div class="ic">%</div><h3>قرارداد درصدی</h3><p>به‌جای پرداخت یکجا، درصدی از سود فروش‌هایی که از پیج میاد سهم ما می‌شه؛ با ۱٫۵ میلیون پیش‌پرداخت.</p><div class="pr" id="pr-pct"></div></a>
  </div>
 </div></section>
 
@@ -295,7 +295,7 @@ addEventListener('load',()=>MRBAPI.hit());addEventListener('hashchange',()=>MRBA
   <details><summary>پرداخت چطوریه؟</summary><p>کارت‌به‌کارت با ثبت رسید توی سایت یا ربات. برای پکیج‌ها ۵۰٪ اول کار و ۵۰٪ بعد از تحویل نیمه‌ی اول.</p></details>
   <details><summary>تضمین فروش یا فالوور می‌دید؟</summary><p>نه؛ هیچ‌کس نمی‌تونه عدد دقیق تضمین کنه. ما تضمین می‌کنیم محتوای حرفه‌ای، منظم و فروش‌محور تحویل بدیم و هر ماه نتیجه رو با عدد گزارش کنیم.</p></details>
   <details><summary>طراحی سایت چقدر طول می‌کشه؟</summary><p>معمولاً بین ۷ تا ۱۴ روز، بسته به تعداد محصولات و بخش‌ها. ۲ بار اصلاح رایگان داره و آخرش آموزش پنل مدیریت.</p></details>
-  <details><summary>قرارداد درصدی یعنی چی؟</summary><p>به‌جای مبلغ ثابت، درصدی از سود فروش‌هایی که از پیج میاد سهم MRB می‌شه؛ فروش‌ها با کد اختصاصی ثبت می‌شن و ماهانه تسویه می‌کنیم. حداقل ۳ ماه.</p></details>
+  <details><summary>قرارداد درصدی یعنی چی؟</summary><p>به‌جای مبلغ ثابت، درصدی از سود فروش‌هایی که از پیج میاد سهم MRB می‌شه؛ فروش‌ها با کد اختصاصی ثبت می‌شن و ماهانه تسویه می‌کنیم. اول کار ۱٬۵۰۰٬۰۰۰ تومان پیش‌پرداخت (یک‌بار) داره و حداقل مدتش ۳ ماهه.</p></details>
  </div>
 </div></section>
 
@@ -361,7 +361,7 @@ function render(D){const P=(D&&D.packages)||[],get=id=>P.find(x=>x.id===id);
  const min=g=>{const a=P.filter(g).map(x=>x.p).filter(Boolean);return a.length?Math.min(...a):0};
  const r=min(x=>x.g==='main'),m=min(x=>x.g==='media');if(r)$('#pr-reels').textContent='از '+toman(r);if(m)$('#pr-media').textContent='از '+toman(m);
  const w=get('web');$('#pr-web').textContent=toman(w?w.p:8500000);$('#webp').textContent=fa(w?w.p:8500000);
- const pt=(D&&D.partner)||[];if(pt.length)$('#pr-pct').textContent='از '+fa(Math.min(...pt.map(x=>x.pct)))+'٪ سود';else $('#pr-pct').textContent='از ۵٪ سود'}
+ const pt=(D&&D.partner)||[];$('#pr-pct').textContent=(pt.length?'از '+fa(Math.min(...pt.map(x=>x.pct)))+'٪ سود':'از ۵٪ سود')+' + ۱٫۵ میلیون پیش‌پرداخت'}
 render(null);
 fetch('data.json?v='+Date.now()).then(r=>r.ok?r.json():null).then(d=>{if(d)render(d)}).catch(()=>{});
 })();
