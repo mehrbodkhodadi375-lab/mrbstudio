@@ -721,10 +721,10 @@ function giftLabel(v){if(v[0]==='a')return'اعتبار '+toman(+v.slice(1));con
   at(2450,()=>{on('i2',false);on('i3');$('#ibrand').classList.add('on')});at(4300,done)}}
 
 /* ===== router (views) ===== */
-const VIEWS=['home','shop','about','more','play','tools','academy','order','club','free','photo','partner','contract'];
+const VIEWS=['home','shop','about','more','play','tools','academy','order','club','free','photo','partner','contract','panel','studio','hub','team'];
 function route(){let h=(location.hash||'#home').slice(1);let v=VIEWS.includes(h)?h:null,target=null;
   if(!v){if(h.startsWith('t-')){v='tools';openTool(h.slice(2))}else{const el=document.getElementById(h);if(el){const vw=el.closest('.view');v=vw?vw.id.slice(2):'home';target=el}else v='home'}}
-  $$('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+v));{const nv=['play','tools','academy','club'].includes(v)?'more':['photo','partner','contract'].includes(v)?'shop':v==='free'?'home':v;$$('#bnav a,#tlinks a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+nv))}
+  $$('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+v));{const nv=['play','tools','academy','club'].includes(v)?'more':['photo','partner','contract'].includes(v)?'shop':v==='free'?'home':['panel','studio','hub','team'].includes(v)?'more':v;$$('#bnav a,#tlinks a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+nv))}
   if(target)setTimeout(()=>target.scrollIntoView({behavior:'smooth',block:'start'}),60);else window.scrollTo(0,0);
   $$('#v-'+v+' .reveal:not(.vis)').forEach(el=>io?io.observe(el):el.classList.add('vis'))}
 const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');io.unobserve(e.target)}}),{threshold:.12}):null;
@@ -1537,10 +1537,69 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 .chk{display:flex;gap:8px;align-items:flex-start;margin:12px 0;font-size:14px}.chk input{width:20px;height:20px;margin-top:3px;accent-color:var(--c1)}
 .rowb{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.rowb .btn{flex:1;justify-content:center}
 .gbadge{background:color-mix(in srgb,var(--gold) 18%,transparent);color:var(--gold2)}
+
+.l3d{perspective:600px;height:64px;position:relative;margin-bottom:6px;animation:l3r 9s linear infinite;transform-style:preserve-3d;width:150px}
+.l3d b{position:absolute;inset:0;font-family:Montserrat,sans-serif;font-weight:900;font-size:54px;letter-spacing:2px;color:var(--gold);line-height:64px}
+.l3d b:not(:first-child){color:color-mix(in srgb,var(--gold) 45%,#000)}
+@keyframes l3r{0%{transform:rotateY(-25deg)}50%{transform:rotateY(25deg)}100%{transform:rotateY(-25deg)}}
+.greet{color:var(--mut);font-size:15px;margin-bottom:6px}
+.film{position:relative;border:0}
+.film::before,.film::after{content:"";position:absolute;left:0;right:0;height:12px;background:repeating-linear-gradient(90deg,transparent 0 8px,#0b0b0e 8px 18px),#0b0b0e;z-index:2;background-size:18px 6px,auto;background-repeat:repeat-x;background-position:0 3px,0 0;opacity:.9}
+.film::before{top:0}.film::after{bottom:0}
+.reelbox{border-radius:20px;overflow:hidden;aspect-ratio:16/9;background:radial-gradient(120% 90% at 50% 0%,#2a2720,#121317 70%)}
+.reelbox video{width:100%;height:100%;object-fit:cover}
+.recb{position:absolute;top:18px;right:16px;color:#f06a5a;font-size:12px;font-weight:800;letter-spacing:1px;z-index:3;animation:blk 1.2s steps(2) infinite}
+@keyframes blk{50%{opacity:.25}}
+.tz{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+.tzc{animation:tzi .5s ease}.tzc small{display:block;color:var(--mut);font-size:12px}.tzc b{display:block;font-family:Lalezar,Vazirmatn;font-size:56px;color:var(--gold);line-height:1.2}.tzc span{color:var(--ink);opacity:.85}
+@keyframes tzi{from{opacity:0;transform:scale(.92)}}
+.cnt b{display:block;font-family:Lalezar,Vazirmatn;font-size:34px;color:var(--gold);line-height:1.1}.cnt span{color:var(--mut);font-size:13px}
+.offs{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.off{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;display:grid;gap:6px;align-content:start}
+.off.a{border-color:color-mix(in srgb,var(--c2) 45%,transparent)}.off.b{border-color:color-mix(in srgb,var(--c3) 45%,transparent)}
+.off .btn,.off .gbadge{justify-self:start}
+.yal .gift{background:#ffffff12!important;color:#f3d9a0!important;border:1px solid #cfab6455!important}
+.clk{font-family:Montserrat,Vazirmatn;font-weight:800;font-size:22px;color:var(--c2)}
+.snow{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.snow i{position:absolute;top:-20px;font-style:normal;color:var(--c1);opacity:.35;font-size:14px;animation:snw linear infinite}
+@keyframes snw{to{transform:translateY(110vh) rotate(200deg)}}
+header.band .in{position:relative;z-index:1}
+.fab5{position:fixed;right:16px;bottom:calc(86px + env(safe-area-inset-bottom));z-index:40;width:52px;height:52px;border-radius:50%;border:0;background:var(--gold);color:#1a1712;font-size:22px;box-shadow:0 8px 24px #0006;cursor:pointer}
+.dot5{position:absolute;top:4px;right:4px;width:11px;height:11px;border-radius:50%;background:#888;border:2px solid var(--bg)}.dot5.on{background:#3ccf86}
+.top5{position:fixed;right:22px;bottom:calc(146px + env(safe-area-inset-bottom));z-index:40;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);opacity:0;pointer-events:none;transition:.25s;cursor:pointer}.top5.on{opacity:1;pointer-events:auto}
+.hrs{background:var(--bg);border-radius:12px;padding:10px 12px;font-size:14px;color:var(--mut)}.hrs.on{color:#3ccf86}.hrs small{color:var(--mut)}
+.days{display:flex;gap:6px;overflow-x:auto;padding:8px 0;scrollbar-width:none}
+.days button{flex:none;width:58px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:6px 0;font:inherit;display:grid;cursor:pointer}.days button b{font-size:18px}.days button small{font-size:11px;color:var(--mut)}
+.days button.on{border-color:var(--c1);background:color-mix(in srgb,var(--c1) 14%,transparent)}
+.mgrp h4{margin:18px 0 8px;color:var(--mut);font-size:13px;font-weight:700}
+.mcard{border-radius:20px;padding:18px;color:#fff;background:linear-gradient(135deg,color-mix(in srgb,var(--tc) 55%,#15161b),#15161b 75%);border:1px solid color-mix(in srgb,var(--tc) 50%,transparent);margin:14px 0;box-shadow:0 14px 36px #0005}
+.mcard .mn{font-size:22px;font-weight:800;margin:18px 0 4px}.mcard .tier{background:var(--tc);color:#15161b;border-radius:999px;padding:2px 12px;font-weight:800;font-size:13px}
+.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.tiers div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;display:grid;gap:2px;text-align:center}.tiers div.on{border-color:var(--gold)}.tiers small{font-size:11px;color:var(--mut)}
+.pnlist{display:grid;gap:8px}.pnlist>div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.pnlist small{color:var(--mut);font-size:12px}
+.stg{display:flex;gap:4px}.stg i{width:18px;height:6px;border-radius:3px;background:var(--line)}.stg i.on{background:var(--c1)}
+.scn{display:grid!important}.scn q{color:var(--mut);font-size:14px}.okb{color:var(--c1);font-size:14px}
+.kp5{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}.kp5 div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;text-align:center;display:grid}.kp5 b{font-size:20px}.kp5 span{font-size:12px;color:var(--mut)}.kp5 em{font-style:normal;font-size:12px}.up{color:#3ccf86}.dn{color:var(--c2)}
+.ch5{width:100%;background:var(--card);border:1px solid var(--line);border-radius:14px}.ch5 text{font-size:10px;fill:var(--mut);font-family:Vazirmatn}
+.cmp5{width:100%;border-collapse:collapse;margin:10px 0;font-size:14px}.cmp5 td,.cmp5 th{border-bottom:1px solid var(--line);padding:7px;text-align:right}
+.pals{display:flex;gap:10px;margin:8px 0}.pals button{width:34px;height:34px;border-radius:50%;border:2px solid transparent;cursor:pointer}.pals button.on{border-color:var(--ink);box-shadow:0 0 0 2px var(--bg) inset}
+.fav5{position:absolute;top:12px;right:12px;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--mut);cursor:pointer;font-size:15px}.fav5.on{color:#f06a5a;border-color:#f06a5a}
+.pc2 .ico{margin-inline-start:0}
+.stg2{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}@media(min-width:700px){.stg2{grid-template-columns:260px 1fr}}
+.s-c{width:100%;max-width:260px;aspect-ratio:9/16;border-radius:14px;background:#0e0f13;justify-self:center;display:block;margin:0 auto}
+.qo{display:grid;gap:8px;margin:10px 0}.qo button{text-align:right;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:14px;padding:12px 14px;font:inherit;cursor:pointer}.qo button.ok5{border-color:#3ccf86;background:#3ccf861f}.qo button.no5{border-color:var(--c2);background:color-mix(in srgb,var(--c2) 14%,transparent)}
+.bar5{height:6px;border-radius:3px;background:var(--line);overflow:hidden;margin:6px 0}.bar5 i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--c2))}
+.wall{display:grid;gap:8px}.wall div{background:var(--bg);border-radius:14px;padding:10px 12px}.wall p{margin:4px 0 0;color:var(--mut);font-size:14px}
+.room{background:#101115;border:1px solid var(--line);border-radius:20px;padding:24px 16px}
+.prj{background:var(--card);border-radius:14px;padding:12px;margin-top:8px}
+.av5{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font-size:28px;font-weight:900;background:linear-gradient(135deg,var(--gold),var(--c2));color:#15161b}
+.gear{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}.gear div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;display:grid;gap:4px}.gear i{font-size:26px;font-style:normal}.gear small{color:var(--mut);font-size:12.5px}
+.btsw{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}.btsw figure{margin:0;border-radius:14px;overflow:hidden;aspect-ratio:4/5}.btsw img{width:100%;height:100%;object-fit:cover}
+.mag{background:#f5efe3;color:#1d1e24;border-radius:18px;padding:20px}.mag .mh{border-bottom:2px solid #1d1e24;margin-bottom:10px}.mag small{letter-spacing:1px;color:#6b6457}.mag h3{font-family:Lalezar,Vazirmatn;font-size:30px;margin:2px 0 6px}.mag article{padding:10px 0;border-bottom:1px solid #d8cfbe}.mag article p{margin:4px 0 0;color:#4a4a52;font-size:14.5px}.mag .gold{color:#a5813b}
 </style>`);
 
 /* ---------- کمکی‌ها ---------- */
-const xov=(html)=>{const d=document.createElement('div');d.className='xov';d.innerHTML=`<div>${html}<button class="btn alt wide" data-xclose style="margin-top:14px;width:100%">بستن</button></div>`;document.body.appendChild(d);d.addEventListener('click',e=>{if(e.target===d||e.target.closest('[data-xclose]'))d.remove()});return d};
+const xov=(html)=>{const d=document.createElement('div');d.className='xov';d.innerHTML=`<div>${html}<button class="btn alt wide" data-xclose style="margin-top:14px;width:100%">بستن</button></div>`;document.body.appendChild(d);d.addEventListener('click',e=>{if(e.target===d||e.target.closest('[data-xclose]'))d.remove()});return d};window.xov=xov;window.X5=X;
 const dl=(canvas,name)=>canvas.toBlob(b=>{if(!b)return;const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();a.remove();toast('ذخیره شد 📥')},'image/png');
 const wrapT=(c,t,mw)=>{const o=[];let cur='';for(const w of String(t).split(/\s+/)){if(!w)continue;const tr=cur?cur+' '+w:w;if(cur&&c.measureText(tr).width>mw){o.push(cur);cur=w}else cur=tr}if(cur)o.push(cur);return o};
 const BIZ=['کافه و رستوران','آرایشگاه و زیبایی','آموزشگاه و معلم','باشگاه ورزشی','پوشاک و فروشگاه','کلینیک و پزشکی','املاک','خدمات و تعمیرات'];
@@ -1759,7 +1818,7 @@ function drawPH(){
 document.addEventListener('click',e=>{const t=e.target.closest('[data-mt]');if(t){mt=t.dataset.mt;drawPH()}
  const g=e.target.closest('[data-go]');if(g)location.hash=g.dataset.go;
  const c=e.target.closest('[data-ct]');if(c){CT.type=c.dataset.ct;CT.step=0;drawCT()}});
-drawPH();
+drawPH();window.drawPH=drawPH;
 
 /* partner */
 const PT=CONFIG.partner;
@@ -1812,7 +1871,8 @@ function drawCT(){stepsUI();const B=$('#ctbody'),d=CT.d,all=ALLC();
   <div class="g2"><div><label>نام و نام خانوادگی</label><input id="ct-name" value="${esc(d.name||'')}"></div><div><label>اسم کسب‌وکار</label><input id="ct-biz" value="${esc(d.biz||'')}"></div>
   <div><label>شماره موبایل</label><input id="ct-phone" inputmode="tel" dir="ltr" value="${esc(d.phone||'')}"></div><div><label>پیج اینستاگرام (اختیاری)</label><input id="ct-ig" dir="ltr" placeholder="@" value="${esc(d.ig||'')}"></div>
   <div><label>شهر</label><input id="ct-city" value="${esc(d.city||'ساری')}"></div><div><label>مدت</label><select id="ct-m">${[1,2,3,6,12].map(m=>`<option value="${m}"${+d.months===m?' selected':''}>${fa(m)} ماه</option>`).join('')}</select></div></div>
-  <button class="btn wide" id="ct-n0" style="width:100%">ادامه: دیدن متن قرارداد</button>`;
+  <button class="btn wide" id="ct-n0" style="width:100%">ادامه: دیدن متن قرارداد</button><button class="btn alt" id="ct-smp" style="width:100%;margin-top:8px">دیدن نمونه‌ی قرارداد قبل از پر کردن</button>`;
+  $('#ct-smp').onclick=()=>{const c=ALLC().find(x=>x.id===$('#ct-t').value);window.xov(`<h3 style="margin:0 0 8px">نمونه‌ی قرارداد</h3><div class="cttext">${ctHTML(c,{name:'نام شما',biz:'کسب‌وکار شما',phone:'۰۹۱۲۰۰۰۰۰۰۰',ig:'@yourpage',city:'ساری',months:'3',start:jdate(new Date())})}</div><div style="margin-top:10px">${mrbSig()}</div>`)};
   $('#ct-n0').onclick=()=>{const v=id=>$('#'+id).value.trim();CT.type=v('ct-t');Object.assign(d,{name:v('ct-name'),biz:v('ct-biz'),phone:v('ct-phone'),ig:v('ct-ig'),city:v('ct-city'),months:v('ct-m'),start:jdate(new Date())});
    if(!d.name||!d.biz||String(num(d.phone)).length<10){toast('اسم، کسب‌وکار و موبایل رو کامل بنویس');return}
    const c=cur();if(c.kind==='pct'&&+d.months<3)d.months='3';CT.step=1;drawCT();scrollTo(0,0)}}
@@ -1851,16 +1911,17 @@ function drawCT(){stepsUI();const B=$('#ctbody'),d=CT.d,all=ALLC();
   $('#ct-b').onclick=()=>{stopS();CT.step=2;drawCT()};$('#ct-n3').onclick=()=>{stopS();CT.step=4;drawCT()}}
  else if(CT.step===4){finish()}}
 
+function mrbSig(){return CONFIG.ownerSig?`<img src="${CONFIG.ownerSig}" alt="امضای MRB" style="height:80px">`:`<svg viewBox="0 0 260 90" style="height:80px" aria-label="امضای MRB"><path d="M14 62c18-30 30-44 36-38s-14 46-4 44 22-50 30-46-8 44 2 42 18-40 28-38 0 30 10 30 26-18 40-22" fill="none" stroke="#1d2232" stroke-width="3" stroke-linecap="round"/><text x="250" y="84" text-anchor="end" font-family="Vazirmatn,Tahoma" font-size="13" fill="#667085">${esc(CONFIG.owner)}</text></svg>`}
 async function sha(t){try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){let h=0;for(const ch of t)h=(h*31+ch.charCodeAt(0))|0;return(h>>>0).toString(16).padStart(16,'0')}}
 function docHTML(c,d,id,hash,when){return`<!DOCTYPE html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>قرارداد ${id}</title>
 <style>body{font-family:Vazirmatn,Tahoma,sans-serif;max-width:760px;margin:24px auto;padding:0 18px;color:#1d2232;line-height:2}h1{font-size:22px;margin:0}h4{margin:14px 0 0}.m{color:#667085;font-size:13px}.sg{display:flex;gap:20px;flex-wrap:wrap;margin-top:24px}.sg div{flex:1;min-width:220px;border-top:1px solid #ccd;padding-top:8px}.sg img{max-width:100%;height:110px;object-fit:contain}.st{display:inline-block;border:2px solid #1f9d6a;color:#1f9d6a;border-radius:10px;padding:2px 10px;font-weight:700;transform:rotate(-4deg)}@media print{.np{display:none}}</style></head><body>
 <h1>قرارداد تولید محتوا · MRB Studio</h1><div class="m">شماره‌ی قرارداد: ${id} · تاریخ: ${esc(when)} · کد اصالت: ${hash.slice(0,16)}</div>${ctHTML(c,d)}
-<div class="sg"><div><b>کارفرما:</b> ${esc(d.name)}<br><img src="${CT.sig}" alt="امضا"><div class="m">امضای دیجیتال + ویدیوی تأیید ثبت شده</div></div><div><b>MRB:</b> ${esc(CONFIG.owner)}<br><span class="st">تأیید MRB</span><div class="m">بعد از بررسی ویدیو، تأیید نهایی از طرف MRB اعلام می‌شه.</div></div></div>
+<div class="sg"><div><b>کارفرما:</b> ${esc(d.name)}<br><img src="${CT.sig}" alt="امضا"><div class="m">امضای دیجیتال + ویدیوی تأیید ثبت شده</div></div><div><b>MRB:</b> ${esc(CONFIG.owner)}<br>${mrbSig()}<br><span class="st">امضای دیجیتال MRB</span><div class="m">تأیید نهایی بعد از بررسی ویدیو از طرف MRB اعلام می‌شه.</div></div></div>
 <p class="np"><button onclick="print()">چاپ / ذخیره‌ی PDF</button></p></body></html>`}
 async function finish(){const c=cur(),d=CT.d,B=$('#ctbody'),when=jdate(new Date())+' · '+new Date().toLocaleTimeString('fa-IR',{hour:'2-digit',minute:'2-digit'});
  const id='MRB-C-'+Date.now().toString(36).toUpperCase().slice(-6);const hash=await sha(JSON.stringify([id,c.id,d,CT.sig.length,clauses(c,d)]));
  const html=docHTML(c,d,id,hash,when),hb=new Blob([html],{type:'text/html'}),hu=URL.createObjectURL(hb),ext=(CT.vidType||'').includes('webm')?'webm':(CT.vidType||'').includes('quicktime')?'mov':'mp4',vu=URL.createObjectURL(CT.vid);
- const L=store.get('mrb_contracts',[]);L.unshift({id,type:c.id,name:d.name,biz:d.biz,t:Date.now(),hash:hash.slice(0,16)});store.set('mrb_contracts',L.slice(0,20));
+ const L=store.get('mrb_contracts',[]);{const e=new Date();e.setMonth(e.getMonth()+(+d.months||1));L.unshift({id,type:c.id,name:d.name,biz:d.biz,t:Date.now(),end:e.toISOString(),hash:hash.slice(0,16)})}store.set('mrb_contracts',L.slice(0,20));
  B.innerHTML=`<div class="ok"><b>قرارداد آماده‌ی ارسال شد</b><div style="font-size:14px;margin-top:4px">شماره: <b dir="ltr">${id}</b><br>کد اصالت: <b dir="ltr">${hash.slice(0,16)}</b><br>${esc(c.fa)} · ${esc(d.name)} · ${esc(d.biz)}</div></div>
  <div class="rowb"><button class="btn" id="ct-send">ارسال برای MRB</button></div>
  <div class="rowb"><a class="btn alt" href="${hu}" download="${id}.html">دانلود قرارداد</a><a class="btn alt" href="${vu}" download="${id}-video.${ext}">دانلود ویدیو</a></div>
@@ -1874,6 +1935,277 @@ async function finish(){const c=cur(),d=CT.d,B=$('#ctbody'),when=jdate(new Date(
   if(ok){btn.textContent='✓ ارسال شد';$('#ct-st').innerHTML=`<div class="ok">قرارداد، امضا و ویدیو برای MRB ارسال شد. بعد از بررسی، تأیید نهایی رو از طریق شماره‌ای که دادی اعلام می‌کنیم. فایل قرارداد رو هم برای خودت دانلود کن.</div>`;try{sfx.win()}catch(e){}}
   else{btn.disabled=false;btn.textContent='ارسال برای MRB';try{copy(msg)}catch(e){}$('#ct-st').innerHTML=`<div class="card" style="padding:14px"><b>یه قدم آخر:</b><p class="mut" style="margin:6px 0">ارسال خودکار الان فعال نیست. خلاصه‌ی قرارداد کپی شد؛ «دانلود قرارداد» و «دانلود ویدیو» رو بزن و هر سه رو توی تلگرام یا دایرکت MRB بفرست.</p><div class="rowb"><a class="btn alt" href="https://ig.me/m/mrb.studio13">دایرکت اینستاگرام</a></div></div>`}}}
 CT.type=new URLSearchParams(location.search).get('ct')||'pro';drawCT();
+}
+
+/* ===================== v5: PANEL / STUDIO / HUB / TEAM / EXTRAS ===================== */
+{
+const V5=Object.assign({
+  hours:[10,21], off:[5],            /* ساعت پاسخگویی و روزهای تعطیل (۵ = جمعه) */
+  bale:'https://ble.ir/mrb13',        /* لینک بله‌ی خودت */
+  showreel:'',                        /* لینک فایل mp4 شوریل؛ خالی باشه تیزر متحرک نشون داده می‌شه */
+  panelPin:'1405',                    /* رمز ساخت لینک اختصاصی مشتری */
+  team:[{n:'مهربد',r:'بنیان‌گذار · ایده، فیلم‌برداری و تدوین',t:'از ساری؛ عاشق ساختن ریلزی که فروش بیاره.',ig:'mrb.studio13'}],
+  gear:[['📱','گوشی فیلم‌برداری','فیلم عمودی 4K'],['💡','رینگ‌لایت','نور یکدست صورت و محصول'],['🎙','میکروفون یقه‌ای','صدای تمیز حتی توی خیابون'],['📐','سه‌پایه','شات ثابت و تمیز'],['💻','لپ‌تاپ تدوین','ادیت، رنگ و صدا'],['🖼','پس‌زمینه‌ی عکاسی','عکس محصول یکدست']],
+  projects:[{c:'لاوین گالری',t:'ریلز مخصوص یلدا',s:'تدوین',p:70},{c:'مزون پیراهن',t:'۱۲ ویدیوی ماهانه',s:'فیلم‌برداری',p:35},{c:'پلکان پلاس',t:'ریلز آموزشی',s:'ایده و سناریو',p:20}],
+  poll:{id:'w50',q:'بیشتر کدوم محتوا رو توی پیج کسب‌وکارها دوست داری؟',o:['پشت صحنه','قبل و بعد','طنز','آموزشی']},
+  vote:{id:'v12',o:['۳ اشتباه رایج پیج‌های فروشگاهی','یه روز کامل با MRB','واکنش مردم ساری به قیمت‌ها']},
+  contest:{t:'مسابقه‌ی دی ماه: بهترین هوک',d:'یه هوک ۳ ثانیه‌ای برای کسب‌وکار خودت بنویس. بهترین هوک یه سناریوی اختصاصی رایگان می‌بره و اسمش توی استوری MRB اعلام می‌شه.',end:'2027-01-20'},
+  wall:[],                            /* پیام‌های تأییدشده: [{n:'اسم',t:'متن'}] */
+  bts:[],                             /* عکس‌های پشت صحنه: ['img/bts1.jpg',...] */
+  mag:[{no:'۱',m:'آذر ۱۴۰۵',a:[['هوکی که نگه می‌داره','سه ثانیه‌ی اول همه‌چیزه. با سؤال، عدد یا یه حرکت غیرمنتظره شروع کن؛ هیچ‌وقت با «سلام» یا لوگو.'],['نور مجانی پنجره','رو به پنجره فیلم بگیر، نه پشت بهش. نور نرم روز از هر رینگ‌لایتی قشنگ‌تره.'],['استوری که می‌فروشه','هر روز یه استوری با استیکر سؤال یا نظرسنجی؛ تعامل استوری، ریلزهات رو هم بیشتر نشون می‌ده.'],['کپشن کوتاه، دعوت واضح','خط اول کپشن یه جمله‌ی کنجکاوکننده، خط آخر یه کار مشخص: «برای قیمت دایرکت بده».']]}]
+},CONFIG.v5||{});
+CONFIG.codes.OFF24={pct:10,label:'پیشنهاد ۲۴ ساعته'};
+const XOV=(h)=>window.xov(h),X={realStats:(window.X5||{}).realStats||[]};
+const STORE5=(k,d)=>store.get('mrb5_'+k,d),SET5=(k,v)=>store.set('mrb5_'+k,v);
+async function bale5(text,blob,name,method,field){const B=CONFIG.bale||{};if(!B.token||!B.chat)return false;try{const u='https://tapi.bale.ai/bot'+B.token,f=new FormData();f.append('chat_id',B.chat);if(blob){f.append(field,blob,name);f.append('caption',text.slice(0,1000))}else f.append('text',text.slice(0,4000));await fetch(u+'/'+(method||'sendMessage'),{method:'POST',mode:'no-cors',body:f});return true}catch(e){return false}}
+async function send5(text,ok){const r=await bale5(text);if(r)toast(ok||'ارسال شد ✓');else{copy(text);toast('متن کپی شد؛ توی دایرکت یا بله بفرست')}return r}
+function printDoc(title,body){const w=window.open('','_blank');if(!w){toast('پاپ‌آپ بسته‌ست؛ اجازه بده');return}
+ w.document.write(`<!DOCTYPE html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title}</title><style>body{font-family:Vazirmatn,Tahoma,sans-serif;max-width:780px;margin:24px auto;padding:0 18px;color:#1d1e24;line-height:1.9}h1{font-size:22px;margin:0 0 4px}table{width:100%;border-collapse:collapse;margin:12px 0}td,th{border:1px solid #ddd;padding:8px;text-align:right}th{background:#f4f1ea}.m{color:#777;font-size:13px}.tot{font-size:18px;font-weight:700}@media print{.np{display:none}}</style></head><body>${body}<p class="np"><button onclick="print()">چاپ / ذخیره‌ی PDF</button></p></body></html>`);w.document.close();setTimeout(()=>{try{w.print()}catch(e){}},600)}
+const jd=(d,o)=>{try{return new Intl.DateTimeFormat('fa-IR-u-ca-persian',o||{year:'numeric',month:'long',day:'numeric'}).format(d)}catch(e){return d.toLocaleDateString('fa-IR')}};
+const jm=()=>{try{return +new Intl.DateTimeFormat('en-u-ca-persian',{month:'numeric'}).format(new Date())}catch(e){return 10}};
+const sec5=(id,t,d,body,alt)=>`<section class="band${alt?' alt-bg':''}" id="${id}"><div class="in"><div class="sec-h"><div><h2>${t}</h2>${d?`<p>${d}</p>`:''}</div></div>${body}</div></section>`;
+
+/* ---------- story counts ---------- */
+[['story5','۱۵','۱۵ استوری در ماه؛ برای شروع.',2200000],['story10','۳۰','هر روز یه استوری.',3500000],['story30','۴۵','روزی یکی، بعضی روزها دوتا.',4800000],['story20','۶۰','روزی دو استوری؛ برای فروش از دایرکت.',5800000],['story60','۹۰','روزی سه استوری؛ پیج همیشه زنده.',7000000]].forEach(([id,n,d,p],i)=>{const k=PK.find(x=>x.id===id);if(!k)return;k.n='Story '+n.replace(/[۰-۹]/g,c=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(c));k.fa=['استوری شروع','استوری ماهانه','استوری فعال','استوری پلاس','استوری کامل'][i];k.d=d;k.big[0]=[n,'استوری'];k.p=p;k.star=i===1?'محبوب':i===4?'کامل‌ترین':''});
+{const o=['story5','story10','story30','story20','story60'].map(id=>PK.find(x=>x.id===id));const idx=PK.findIndex(x=>x.id==='story5');PK.splice(idx,5,...o)}
+if(typeof window.drawPH==='function')window.drawPH();
+
+/* ---------- views ---------- */
+const VHTML=`
+<main class="view" id="v-panel"><section class="band"><div class="in"><span class="gbadge">پنل من</span><h2>پنل مشتری MRB</h2><p class="mut" id="pn-sub">کارت عضویت، محتوای این ماه، تأیید سناریو، قراردادها و گزارش رشد پیجت.</p><div id="pn"></div></div></section></main>
+<main class="view" id="v-studio"><section class="band"><div class="in"><span class="gbadge">رایگان</span><h2>استودیوی ساخت محتوا</h2><p class="mut">کاور ریلز، قالب استوری، کراپ ۹:۱۶ و متن روی ویدیو؛ همه توی گوشی خودت.</p><div class="phtabs" id="st-t"></div><div class="card" style="padding:16px;margin-top:14px" id="st"></div></div></section></main>
+<main class="view" id="v-hub"><section class="band"><div class="in"><span class="gbadge">سرگرمی و مسابقه</span><h2>باشگاه سرگرمی MRB</h2><p class="mut">آزمون سطح، گیم‌شو، نظرسنجی، رأی‌گیری، مسابقه و دیوار پیام.</p><div class="phtabs" id="hb-t"></div><div class="card" style="padding:16px;margin-top:14px" id="hb"></div></div></section></main>
+<main class="view" id="v-team"><section class="band"><div class="in"><span class="gbadge">پشت MRB</span><h2>تیم و استودیو</h2><p class="mut">اتاق کنترل، تیم، تجهیزات، پشت صحنه، مجله و همکاری.</p><div class="phtabs" id="tm-t"></div><div id="tm" style="margin-top:14px"></div></div></section></main>`;
+$('#v-contract').insertAdjacentHTML('afterend',VHTML);
+
+/* ---------- more menu, grouped ---------- */
+$('#v-more .morel').outerHTML=`<div class="mgrp">
+<h4>خرید و قرارداد</h4><div class="morel">
+ <a href="#panel"><i>◎</i><div><b>پنل من</b><span>کارت عضویت، گزارش، قراردادها</span></div></a>
+ <a href="#photo"><i>◉</i><div><b>عکاسی و ویدیو</b><span>پکیج‌های جدا و ترکیبی</span></div></a>
+ <a href="#partner"><i>%</i><div><b>قرارداد درصدی</b><span>سهم از سود</span></div></a>
+ <a href="#contract"><i>✍</i><div><b>قرارداد آنلاین</b><span>امضا و ویدیوی تأیید</span></div></a></div>
+<h4>ابزار و آموزش</h4><div class="morel">
+ <a href="#studio"><i>▣</i><div><b>استودیوی ساخت محتوا</b><span>کاور، استوری، کراپ، متن روی ویدیو</span></div></a>
+ <a href="#free"><i>✦</i><div><b>۳ سناریوی رایگان</b><span>سناریوی کامل ریلز</span></div></a>
+ <a href="#tools"><i>⚒</i><div><b>ابزارهای رایگان</b><span>هوک‌ساز، تقویم محتوا و…</span></div></a>
+ <a href="#academy"><i>🎓</i><div><b>آکادمی</b><span>آموزش قدم‌به‌قدم</span></div></a></div>
+<h4>سرگرمی</h4><div class="morel">
+ <a href="#hub"><i>★</i><div><b>مسابقه و نظرسنجی</b><span>گیم‌شو، آزمون سطح، رأی‌گیری</span></div></a>
+ <a href="#play"><i>🎮</i><div><b>بازی و گردونه</b><span>بازی کن، کد تخفیف ببر</span></div></a></div>
+<h4>MRB</h4><div class="morel">
+ <a href="#team"><i>▶</i><div><b>تیم و استودیو</b><span>اتاق کنترل، مجله، پشت صحنه</span></div></a>
+ <a href="#club"><i>⭐</i><div><b>باشگاه مشتری‌ها</b><span>امتیاز، پیگیری، کارت هدیه</span></div></a>
+ <a href="#support"><i>💬</i><div><b>پشتیبانی</b><span>سؤال داری؟ بپرس</span></div></a></div></div>`;
+
+/* ---------- home: hero extras ---------- */
+const hr=new Date().getHours(),gr=hr<5?'شب بخیر':hr<12?'صبح بخیر':hr<17?'ظهر بخیر':hr<20?'عصر بخیر':'شب بخیر';
+const hero=$('#v-home .hero>div');
+hero.insertAdjacentHTML('afterbegin',`<div class="l3d" aria-hidden="true">${[0,1,2,3,4,5].map(i=>`<b style="transform:translateZ(${-i*2}px)">MRB</b>`).join('')}</div><div class="greet">${gr}${P.name?'، '+esc(P.name):''} 👋</div>`);
+const tot=X.realStats.reduce((a,[n])=>a+(+String(n).replace(/[۰-۹]/g,c=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(c)).replace(/\D/g,'')||0),0);
+$('#hometiles').insertAdjacentHTML('beforebegin',`
+<section class="band reelsec"><div class="in">
+ <div class="reelbox film" id="reelbox">${V5.showreel?`<video src="${esc(V5.showreel)}" playsinline muted loop autoplay></video>`:`<div class="tz" id="tz"></div>`}<span class="recb">● REC</span></div>
+ <div class="row" style="justify-content:space-between;gap:10px;margin-top:12px;flex-wrap:wrap">
+  <div class="cnt"><b id="lc">۰</b><span>بازدید واقعی ریلزهای MRB</span></div>
+  <button class="btn alt sm" id="tzB">▶ تیزر با صدا</button></div>
+</div></section>
+<section class="band" style="padding-top:0"><div class="in"><div class="offs" id="offs"></div>
+ <div class="card" style="padding:16px;margin-top:12px"><b>صنفت چیه؟ پکیج مناسبت رو پیشنهاد می‌دیم</b><div class="fopts" id="ind5" style="margin-top:10px"></div><div id="ind5r"></div></div></div></section>`);
+/* live counter */
+{const el=$('#lc');let done=false;const run=()=>{if(done)return;done=true;const t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/1600);el.textContent=fa(Math.round(tot*(1-Math.pow(1-k,3))));if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
+ 'IntersectionObserver' in window?new IntersectionObserver(e=>e[0].isIntersecting&&run()).observe(el):run()}
+/* teaser */
+const TZ=[['ایده','از سؤال مشتری‌هات'],['سناریو','هوک سه ثانیه‌ای'],['فیلم','نور، قاب، حرکت'],['ادیت','ریتم، متن، صدا'],['فروش','مخاطب می‌شه مشتری'],['MRB','Make Reels Better']];
+let tzi=0,tzT=null;function tzStep(){const z=$('#tz');if(!z)return;const [a,b]=TZ[tzi%TZ.length];z.innerHTML=`<div class="tzc"><small>${fa(tzi%TZ.length+1)} / ${fa(TZ.length)}</small><b>${a}</b><span>${b}</span></div>`;tzi++}
+tzStep();tzT=setInterval(tzStep,1800);
+$('#tzB').onclick=()=>{if(!actx())return;tzi=0;clearInterval(tzT);tzStep();tzT=setInterval(()=>{tzStep();try{tone(523+(tzi%6)*60,ac.currentTime,.12,.04,'triangle')}catch(e){}},1500);try{playLoop('drama',4)}catch(e){};shutter();toast('صدا رو زیاد کن 🔊')};
+/* offer of the day + package of the week */
+const main3=PK.filter(p=>['main','media'].includes(p.g));const dI=Math.floor(Date.now()/864e5),wI=Math.floor(dI/7);
+const od=main3[dI%main3.length],pw=PK.filter(p=>p.g==='main'||p.g==='special')[wI%5];
+function drawOffs(){const now=new Date(),end=new Date(now);end.setHours(24,0,0,0);const ms=end-now,H=ms/36e5|0,M=ms/6e4%60|0,S=ms/1e3%60|0,p2=n=>fa(n).padStart(2,'۰');
+ $('#offs').innerHTML=`<div class="off a"><span class="gbadge">پیشنهاد ۲۴ ساعته</span><b>${od.fa}</b><div class="mut" style="font-size:13px">۱۰٪ تخفیف فقط تا آخر امروز با کد <b class="m">OFF24</b></div><div class="clk">${p2(H)}:${p2(M)}:${p2(S)}</div><button class="btn sm" data-add="pk:${od.id}">افزودن به سفارش</button></div>
+ <div class="off b"><span class="gbadge">پکیج این هفته</span><b>${pw.fa}</b><div class="mut" style="font-size:13px">${pw.d}</div><div class="clk" style="font-size:18px">${toman(pkPrice(pw))}</div><button class="btn alt sm" data-add="pk:${pw.id}">افزودن به سفارش</button></div>`}
+drawOffs();setInterval(()=>{if($('#v-home').classList.contains('on'))drawOffs()},1000);
+/* industry -> package */
+const IND5=[['کافه و رستوران','pro','story10'],['پوشاک','combo1','story20'],['آرایشگاه و زیبایی','pro','photo40'],['فروشگاه و گالری','combo2','story30'],['آموزشگاه و معلم','brand','vid1'],['باشگاه ورزشی','start','vid2'],['پزشکی و کلینیک','brand','photo15'],['املاک','start','vid1']];
+$('#ind5').innerHTML=IND5.map(([n],i)=>`<button data-i5="${i}">${n}</button>`).join('');
+document.addEventListener('click',e=>{const b=e.target.closest('[data-i5]');if(!b)return;$$('#ind5 button').forEach(x=>x.classList.toggle('on',x===b));const [n,a,c]=IND5[+b.dataset.i5],A=PK.find(x=>x.id===a),C=PK.find(x=>x.id===c);
+ $('#ind5r').innerHTML=`<div class="ok" style="margin-top:10px"><b>برای ${n}:</b><div style="margin:6px 0">اصلی: <b>${A.fa}</b> (${toman(pkPrice(A))})<br>کنارش: <b>${C.fa}</b> (${toman(C.p)})</div><div class="rowb"><button class="btn sm" data-add="pk:${A.id}">افزودن پکیج اصلی</button><a class="btn alt sm" href="#contract" data-ct="${A.id}">قرارداد</a></div></div>`});
+
+/* ---------- sounds: shutter ---------- */
+function shutter(){if(!STORE5('snd',true))return;try{if(!actx())return;const t=ac.currentTime,b=ac.createBuffer(1,ac.sampleRate*.09,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,3)*(i<d.length*.25||i>d.length*.45?1:.2);const s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();f.type='bandpass';f.frequency.value=2500;g.gain.value=.25;s.buffer=b;s.connect(f).connect(g).connect(ac.destination);s.start(t)}catch(e){}}
+let lastSh=0;document.addEventListener('click',e=>{if(!e.target.closest('.btn'))return;const n=Date.now();if(n-lastSh<350)return;lastSh=n;shutter()},true);
+
+/* ---------- seasonal theme ---------- */
+{const m=jm(),S=m<=3?['spring','بهار','#6fcf8f','✿']:m<=6?['summer','تابستون','#f0a35c','☀']:m<=9?['autumn','پاییز','#e08a4a','❦']:['winter','زمستون','#8cc8f0','❄'];
+ document.documentElement.style.setProperty('--c1',S[2]);document.body.classList.add('s-'+S[0]);
+ const h=$('#v-home header.band');if(h){h.style.position='relative';h.insertAdjacentHTML('afterbegin',`<div class="snow" aria-hidden="true">${Array.from({length:12},(_,i)=>`<i style="right:${(i*83)%100}%;animation-delay:${(i*.7)%6}s;animation-duration:${7+i%5}s">${S[3]}</i>`).join('')}</div>`)}}
+
+/* ---------- color picker ---------- */
+const PAL={gold:['#cfab64','#e6cc94'],teal:['#4cc9b5','#9fe3d6'],violet:['#9d8cff','#c9c0ff'],coral:['#f08a6c','#f7b9a6'],blue:['#6aa8ff','#b5d3ff']};
+function setPal(k){const p=PAL[k]||PAL.gold;const r=document.documentElement.style;r.setProperty('--gold',p[0]);r.setProperty('--gold2',p[1]);SET5('pal',k)}
+setPal(STORE5('pal','gold'));
+
+/* ---------- floating contact + back to top ---------- */
+document.body.insertAdjacentHTML('beforeend',`<button class="fab5" id="fab5" aria-label="تماس با MRB"><i class="dot5"></i>✆</button><button class="top5" id="top5" aria-label="برگشت به بالا">↑</button>`);
+addEventListener('scroll',()=>$('#top5').classList.toggle('on',scrollY>900),{passive:true});$('#top5').onclick=()=>scrollTo({top:0,behavior:'smooth'});
+const isOpen=()=>{const d=new Date(),h=d.getHours()+d.getMinutes()/60;return!V5.off.includes(d.getDay())&&h>=V5.hours[0]&&h<V5.hours[1]};
+$('#fab5 .dot5').classList.toggle('on',isOpen());
+$('#fab5').onclick=()=>{const o=XOV(`<h3 style="margin:0 0 6px">تماس با MRB</h3><div class="hrs ${isOpen()?'on':''}">${isOpen()?'● الان آنلاینیم؛ معمولاً زیر یه ساعت جواب می‌دیم':'● الان خارج از ساعت کاریه؛ اولین فرصت جواب می‌دیم'}<br><small>ساعت پاسخگویی: ${fa(V5.hours[0])} تا ${fa(V5.hours[1])}، به‌جز جمعه</small></div>
+ <div class="rowb"><a class="btn" href="${V5.bale}">پیام در بله</a><a class="btn alt" href="${CONFIG.telegram}">تلگرام</a><a class="btn alt" href="https://ig.me/m/mrb.studio13">دایرکت</a></div>
+ <h4 style="margin:16px 0 6px">پیام صوتی بفرست</h4><p class="mut" style="font-size:13px;margin:0 0 8px">تا ۶۰ ثانیه؛ اسم و شماره‌ت رو هم بگو.</p>
+ <div class="rowb"><button class="btn alt" id="vm-r">● ضبط</button><button class="btn alt" id="vm-s" hidden>■ پایان</button></div><audio id="vm-a" controls hidden style="width:100%;margin-top:8px"></audio><div class="rowb"><button class="btn" id="vm-x" hidden>ارسال پیام صوتی</button></div>
+ <h4 style="margin:16px 0 6px">رزرو جلسه</h4><div id="bk"></div>`);
+ let rec,ch=[],blob=null,tm;
+ $('#vm-r').onclick=async()=>{try{const s=await navigator.mediaDevices.getUserMedia({audio:true});const mt=['audio/mp4','audio/webm'].find(t=>MediaRecorder.isTypeSupported(t))||'';rec=new MediaRecorder(s,mt?{mimeType:mt}:{});ch=[];rec.ondataavailable=e=>e.data.size&&ch.push(e.data);rec.onstop=()=>{s.getTracks().forEach(t=>t.stop());clearTimeout(tm);blob=new Blob(ch,{type:rec.mimeType||'audio/webm'});const a=$('#vm-a');a.src=URL.createObjectURL(blob);a.hidden=false;$('#vm-x').hidden=false;$('#vm-s').hidden=true;$('#vm-r').hidden=false;$('#vm-r').textContent='↺ ضبط دوباره'};rec.start();tm=setTimeout(()=>rec.state==='recording'&&rec.stop(),60000);$('#vm-r').hidden=true;$('#vm-s').hidden=false}catch(e){toast('میکروفون در دسترس نیست')}};
+ $('#vm-s').onclick=()=>rec&&rec.state==='recording'&&rec.stop();
+ $('#vm-x').onclick=async()=>{const ok=await bale5('🎙 پیام صوتی از سایت',blob,'voice.'+(blob.type.includes('mp4')?'m4a':'webm'),'sendAudio','audio');if(ok)toast('پیام صوتی ارسال شد ✓');else{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='voice-mrb.'+(blob.type.includes('mp4')?'m4a':'webm');a.click();toast('فایل دانلود شد؛ توی بله یا تلگرام بفرست')}};
+ drawBook($('#bk'))};
+
+/* ---------- booking ---------- */
+function drawBook(el){const days=[];for(let i=1;days.length<10;i++){const d=new Date();d.setDate(d.getDate()+i);if(!V5.off.includes(d.getDay()))days.push(d)}
+ const slots=['۱۰:۰۰','۱۱:۳۰','۱۶:۰۰','۱۷:۳۰','۱۹:۰۰'];let sd=null,ss=null,ty='تلفنی';
+ el.innerHTML=`<div class="fopts" id="bk-t"><button class="on" data-t="تلفنی">تلفنی</button><button data-t="حضوری">حضوری</button><button data-t="آنلاین">تماس تصویری</button></div><div class="days" id="bk-d">${days.map((d,i)=>`<button data-d="${i}"><small>${jd(d,{weekday:'short'})}</small><b>${jd(d,{day:'numeric'})}</b><small>${jd(d,{month:'short'})}</small></button>`).join('')}</div><div class="fopts" id="bk-s">${slots.map(s=>`<button data-s="${s}">${s}</button>`).join('')}</div><input id="bk-n" placeholder="اسم و شماره موبایل" style="width:100%;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;margin:8px 0"><button class="btn" style="width:100%" id="bk-g">ثبت درخواست جلسه</button>`;
+ el.onclick=e=>{const t=e.target.closest('button');if(!t)return;if(t.dataset.t){ty=t.dataset.t;$$('#bk-t button').forEach(x=>x.classList.toggle('on',x===t))}if(t.dataset.d){sd=days[+t.dataset.d];$$('#bk-d button').forEach(x=>x.classList.toggle('on',x===t))}if(t.dataset.s){ss=t.dataset.s;$$('#bk-s button').forEach(x=>x.classList.toggle('on',x===t))}
+  if(t.id==='bk-g'){const n=$('#bk-n').value.trim();if(!sd||!ss||n.length<5){toast('روز، ساعت و اسم و شماره رو کامل کن');return}send5(`📅 درخواست جلسه ${ty}\n${jd(sd,{weekday:'long',day:'numeric',month:'long'})} · ساعت ${ss}\n👤 ${n}`,'درخواست جلسه ثبت شد؛ برای تأیید تماس می‌گیریم ✓')}}}
+
+/* ---------- order view: proforma + booking ---------- */
+$('#cart').insertAdjacentHTML('afterend',`<div class="rowb" style="margin:8px 0"><button type="button" class="btn alt sm" id="pf">پیش‌فاکتور PDF</button><button type="button" class="btn alt sm" id="bkB">رزرو جلسه‌ی مشاوره</button></div>`);
+$('#bkB').onclick=()=>{const o=XOV('<h3 style="margin:0 0 10px">رزرو جلسه‌ی مشاوره</h3><div id="bk2"></div>');drawBook($('#bk2'))};
+$('#pf').onclick=()=>{if(!cart.length){toast('سبد سفارش خالیه');return}const it=cart.map(k=>itemOf(k)),T=it.reduce((a,x)=>a+x.p,0),no='PF-'+Date.now().toString(36).toUpperCase().slice(-6),d=new Date(),ex=new Date(Date.now()+3*864e5);
+ printDoc('پیش‌فاکتور '+no,`<h1>پیش‌فاکتور MRB Studio</h1><div class="m">شماره: ${no} · تاریخ: ${jd(d)} · اعتبار تا: ${jd(ex)}</div><table><tr><th>#</th><th>شرح</th><th>مبلغ</th></tr>${it.map((x,i)=>`<tr><td>${fa(i+1)}</td><td>${esc(x.n)}</td><td>${toman(x.p)}</td></tr>`).join('')}<tr><td></td><td class="tot">جمع کل</td><td class="tot">${toman(T)}</td></tr></table><p>پرداخت دو مرحله‌ای پکیج‌ها: ۵۰٪ پیش‌پرداخت، ۵۰٪ بعد از تحویل نیمه‌ی اول کار.<br>شماره کارت: <b dir="ltr">${CONFIG.card}</b>${CONFIG.cardName?' به نام '+esc(CONFIG.cardName):''}</p><p class="m">این پیش‌فاکتور برای اطلاعه و بعد از امضای قرارداد قطعی می‌شه. · MRB Studio · ساری · اینستاگرام mrb.studio13</p>`)};
+
+/* ===================== PANEL ===================== */
+const b64e=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+const b64d=s=>{try{s=s.replace(/-/g,'+').replace(/_/g,'/');return JSON.parse(decodeURIComponent(escape(atob(s))))}catch(e){return null}};
+{const m=location.hash.match(/^#panel=(.+)$/);if(m){const d=b64d(m[1]);if(d){SET5('client',d);history.replaceState(null,'','#panel');toast('پنل اختصاصی‌ت فعال شد ✓')}}}
+const TIERS=[['برنز',0,'#c98a5a'],['نقره',10e6,'#c3c8d4'],['طلا',25e6,'#e6c46c']];
+function tierOf(){const spent=store.get('mrb_myorders',[]).reduce((a,o)=>a+(o.paid||0),0)+(STORE5('client',{}).spent||0);let t=TIERS[0];TIERS.forEach(x=>{if(spent>=x[1])t=x});const nx=TIERS[TIERS.indexOf(t)+1];return{t,spent,nx}}
+function mid(){let id=STORE5('mid','');if(!id){id='MRB-'+Math.random().toString(36).slice(2,7).toUpperCase();SET5('mid',id)}return id}
+const STG=['ایده','سناریو','فیلم‌برداری','تدوین','منتشر شد'];
+function chart(st){if(!st||st.length<2)return'<div class="mut">برای نمودار حداقل ۲ ماه آمار لازمه.</div>';const W=320,H=150,pad=26,mx=Math.max(...st.map(s=>s.f)),mn=Math.min(...st.map(s=>s.f)),vx=Math.max(...st.map(s=>s.v));const x=i=>pad+i*(W-pad*2)/(st.length-1),y=v=>H-pad-(v-mn)/((mx-mn)||1)*(H-pad*2);
+ return`<svg viewBox="0 0 ${W} ${H}" class="ch5">${st.map((s,i)=>`<rect x="${x(i)-9}" y="${H-pad-s.v/vx*(H-pad*2)*.8}" width="18" height="${s.v/vx*(H-pad*2)*.8}" rx="3" fill="var(--c3)" opacity=".35"/><text x="${x(i)}" y="${H-8}" text-anchor="middle">${esc(s.m)}</text>`).join('')}<polyline fill="none" stroke="var(--gold)" stroke-width="2.5" points="${st.map((s,i)=>x(i)+','+y(s.f)).join(' ')}"/>${st.map((s,i)=>`<circle cx="${x(i)}" cy="${y(s.f)}" r="3.5" fill="var(--gold)"/>`).join('')}</svg><div class="mut" style="font-size:12px">خط طلایی: فالوور · ستون بنفش: بازدید ماهانه</div>`}
+const pct=(a,b)=>b?Math.round((a-b)/b*100):0;
+function drawPanel(){const C=STORE5('client',null),{t,spent,nx}=tierOf(),pts=Math.floor(spent/1e6)*CONFIG.loyalty.per1m,favs=STORE5('fav',[]),cts=store.get('mrb_contracts',[]);
+ let h=`<div class="mcard" style="--tc:${t[2]}"><div class="row" style="justify-content:space-between"><b class="m">MRB CLUB</b><span class="tier">${t[0]}</span></div><div class="mn">${esc(C?C.n:(P.name||'مهمان MRB'))}</div><div class="row" style="justify-content:space-between;font-size:13px"><span>${esc(C?C.biz:'')}</span><span class="m" dir="ltr">${mid()}</span></div><div class="row" style="justify-content:space-between;font-size:12.5px;margin-top:8px;opacity:.85"><span>امتیاز: ${fa(pts)}</span><span>${nx?`تا ${nx[0]}: ${toman(nx[1]-spent)}`:'بالاترین سطح'}</span></div></div>
+ <div class="tiers">${TIERS.map(x=>`<div class="${x===t?'on':''}"><b style="color:${x[2]}">${x[0]}</b><small>${x[1]?'از '+fa(x[1]/1e6)+' میلیون خرید':'شروع'}</small><small>${x[0]==='برنز'?'کد تخفیف تولد':x[0]==='نقره'?'۵٪ تخفیف همیشگی':'۱۰٪ تخفیف + اولویت'}</small></div>`).join('')}</div>`;
+ if(C){const items=C.items||[];h+=sec5('pn-d','محتوای این ماه',esc(C.pkg||'')+(C.month?' · '+esc(C.month):''),`<div class="pnlist">${items.map(i=>`<div><span>${esc(i.t)}</span><div class="stg">${STG.map((s,k)=>`<i class="${k<=(+i.s||0)?'on':''}" title="${s}"></i>`).join('')}</div><small>${STG[+i.s||0]}</small></div>`).join('')||'<div class="mut">هنوز آیتمی ثبت نشده.</div>'}</div>`);
+  const ap=STORE5('appr',{});h+=sec5('pn-s','تأیید سناریوها','هر سناریو رو تأیید کن یا بگو چی عوض بشه.',`<div class="pnlist">${(C.scn||[]).map((s,i)=>`<div class="scn"><b>${esc(s.t)}</b><q>«${esc(s.h||'')}»</q>${ap[i]?`<span class="okb">${ap[i]==='ok'?'✓ تأیید شد':'✎ درخواست تغییر ثبت شد'}</span>`:`<div class="rowb"><button class="btn sm" data-ap="${i}" data-v="ok">تأیید</button><button class="btn alt sm" data-ap="${i}" data-v="ch">تغییر لازم داره</button></div>`}</div>`).join('')||'<div class="mut">سناریویی برای تأیید نیست.</div>'}</div>`);
+  const st=C.stats||[];if(st.length){const a=st[st.length-1],b=st[st.length-2]||a;
+   h+=sec5('pn-r','گزارش ماهانه',esc(a.m),`<div class="kp5"><div><b>${fa(a.f)}</b><span>فالوور</span><em class="${pct(a.f,b.f)>=0?'up':'dn'}">${pct(a.f,b.f)>=0?'▲':'▼'} ${fa(Math.abs(pct(a.f,b.f)))}٪</em></div><div><b>${fa(a.v)}</b><span>بازدید</span><em class="${pct(a.v,b.v)>=0?'up':'dn'}">${pct(a.v,b.v)>=0?'▲':'▼'} ${fa(Math.abs(pct(a.v,b.v)))}٪</em></div><div><b>${fa(a.d||0)}</b><span>دایرکت/سفارش</span><em class="${pct(a.d||0,b.d||0)>=0?'up':'dn'}">${pct(a.d||0,b.d||0)>=0?'▲':'▼'} ${fa(Math.abs(pct(a.d||0,b.d||0)))}٪</em></div></div>${chart(st)}
+   <table class="cmp5"><tr><th>ماه</th><th>فالوور</th><th>بازدید</th><th>دایرکت</th></tr>${st.map(s=>`<tr><td>${esc(s.m)}</td><td>${fa(s.f)}</td><td>${fa(s.v)}</td><td>${fa(s.d||0)}</td></tr>`).join('')}</table><button class="btn alt sm" id="rp-pdf">خروجی PDF گزارش</button>`)}}
+ else h+=`<div class="card" style="padding:16px;margin-top:14px"><b>مشتری MRB هستی؟</b><p class="mut" style="margin:6px 0 0;font-size:14px">لینک اختصاصی پنلت رو از ما بگیر تا محتوای این ماه، تأیید سناریو و گزارش رشد پیجت اینجا بیاد.</p></div>`;
+ h+=sec5('pn-c','قراردادهای من','',`<div class="pnlist">${cts.map(c=>{const end=c.end?new Date(c.end):null,left=end?Math.ceil((end-Date.now())/864e5):null;return`<div><span><b dir="ltr">${esc(c.id)}</b> · ${esc(c.biz||'')}</span><small>${end?(left>0?`${fa(left)} روز تا پایان`:'تموم شده'):''}${left!==null&&left<=7?` <a href="#contract" data-ct="${esc(c.type)}" class="gold">تمدید</a>`:''}</small></div>`}).join('')||'<div class="mut">هنوز قراردادی روی این گوشی ثبت نشده. <a href="#contract">قرارداد آنلاین</a></div>'}</div>`);
+ h+=sec5('pn-f','ذخیره‌شده‌ها','',`<div class="pnlist">${favs.map(id=>{const p=PK.find(x=>x.id===id);return p?`<div><span>${p.fa} · ${toman(pkPrice(p))}</span><button class="btn sm" data-add="pk:${p.id}">سفارش</button></div>`:''}).join('')||'<div class="mut">روی ♡ پکیج‌ها بزن تا اینجا ذخیره بشن.</div>'}</div>`);
+ h+=sec5('pn-x','تنظیمات','',`<b style="font-size:14px">رنگ سایت</b><div class="pals">${Object.entries(PAL).map(([k,p])=>`<button data-pal="${k}" style="background:${p[0]}" class="${STORE5('pal','gold')===k?'on':''}" aria-label="${k}"></button>`).join('')}</div>
+  <label class="chk"><input type="checkbox" id="sndT" ${STORE5('snd',true)?'checked':''}><span>صدای شاتر روی دکمه‌ها</span></label>
+  <label class="chk"><input type="checkbox" id="ntT" ${STORE5('nt',false)?'checked':''}><span>اعلان پیشنهاد روز و یادآور تمدید قرارداد</span></label>
+  <button class="btn alt sm" id="mrbM" style="margin-top:6px">ساخت لینک اختصاصی مشتری (مخصوص MRB)</button>`);
+ $('#pn').innerHTML=h;
+ const rp=$('#rp-pdf');if(rp)rp.onclick=()=>{const st=C.stats,a=st[st.length-1];printDoc('گزارش '+a.m,`<h1>گزارش ماهانه‌ی پیج — ${esc(C.biz)}</h1><div class="m">${esc(a.m)} · تهیه‌شده توسط MRB Studio</div>${chart(st).replace(/var\(--gold\)/g,'#b08a3e').replace(/var\(--c3\)/g,'#7c6cf0')}<table><tr><th>ماه</th><th>فالوور</th><th>بازدید</th><th>دایرکت/سفارش</th></tr>${st.map(s=>`<tr><td>${esc(s.m)}</td><td>${fa(s.f)}</td><td>${fa(s.v)}</td><td>${fa(s.d||0)}</td></tr>`).join('')}</table><p>تغییر نسبت به ماه قبل: فالوور ${fa(pct(a.f,(st[st.length-2]||a).f))}٪ · بازدید ${fa(pct(a.v,(st[st.length-2]||a).v))}٪</p>`)};
+ $('#sndT').onchange=e=>SET5('snd',e.target.checked);
+ $('#ntT').onchange=async e=>{if(e.target.checked){if(!('Notification' in window)){toast('این مرورگر اعلان نداره؛ سایت رو به صفحه‌ی اصلی اضافه کن');e.target.checked=false;return}const p=await Notification.requestPermission();if(p!=='granted'){e.target.checked=false;toast('اجازه‌ی اعلان داده نشد');return}SET5('nt',true);notify5(true)}else SET5('nt',false)};
+ $('#mrbM').onclick=mrbMode}
+document.addEventListener('click',e=>{const p=e.target.closest('[data-pal]');if(p){setPal(p.dataset.pal);$$('.pals button').forEach(x=>x.classList.toggle('on',x===p))}
+ const a=e.target.closest('[data-ap]');if(a){const C=STORE5('client',{}),i=+a.dataset.ap,s=(C.scn||[])[i],ap=STORE5('appr',{});let note='';if(a.dataset.v==='ch'){note=prompt('چی عوض بشه؟')||'';if(!note)return}ap[i]=a.dataset.v;SET5('appr',ap);send5(`${a.dataset.v==='ok'?'✅ تأیید':'✎ درخواست تغییر'} سناریو\n${C.biz}: ${s.t}${note?'\nتوضیح: '+note:''}`,'نظرت برای MRB ارسال شد ✓');drawPanel()}
+ const f=e.target.closest('[data-fav]');if(f){const L=STORE5('fav',[]),i=L.indexOf(f.dataset.fav);i<0?L.push(f.dataset.fav):L.splice(i,1);SET5('fav',L);f.classList.toggle('on',i<0);toast(i<0?'ذخیره شد ♥':'از ذخیره‌ها حذف شد')}});
+function mrbMode(){if(prompt('رمز MRB')!==V5.panelPin){toast('رمز اشتباهه');return}
+ const o=XOV(`<h3 style="margin:0 0 8px">لینک اختصاصی مشتری</h3><div class="ctcard" style="padding:0"><label>اسم مشتری</label><input id="m-n"><label>کسب‌وکار</label><input id="m-b"><label>پکیج</label><input id="m-p" placeholder="مثلاً MRB Pro"><label>ماه</label><input id="m-m" placeholder="دی ۱۴۰۵"><label>محتوای ماه (هر خط: عنوان | مرحله ۰ تا ۴)</label><textarea id="m-i" rows="4" style="width:100%" placeholder="ریلز معرفی | 2"></textarea><label>سناریوها برای تأیید (هر خط: عنوان | هوک)</label><textarea id="m-s" rows="3" style="width:100%"></textarea><label>آمار (هر خط: ماه، فالوور، بازدید، دایرکت)</label><textarea id="m-t" rows="3" style="width:100%" placeholder="آذر، 1200، 15000، 30"></textarea><label>مبلغ کل خریدها (تومان، برای سطح باشگاه)</label><input id="m-sp" inputmode="numeric"></div><button class="btn" style="width:100%;margin-top:10px" id="m-g">ساخت و کپی لینک</button><div id="m-o" style="word-break:break-all;font-size:12px;margin-top:8px" dir="ltr"></div>`);
+ $('#m-g').onclick=()=>{const L=id=>$('#'+id).value.split('\n').map(x=>x.trim()).filter(Boolean),n=v=>+String(v).replace(/[۰-۹]/g,c=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(c)).replace(/[^\d]/g,'')||0;
+  const d={n:$('#m-n').value,biz:$('#m-b').value,pkg:$('#m-p').value,month:$('#m-m').value,spent:n($('#m-sp').value),items:L('m-i').map(x=>{const[a,b]=x.split('|');return{t:a.trim(),s:n(b)}}),scn:L('m-s').map(x=>{const[a,b]=x.split('|');return{t:a.trim(),h:(b||'').trim()}}),stats:L('m-t').map(x=>{const p=x.split(/[,،]/).map(s=>s.trim());return{m:p[0],f:n(p[1]),v:n(p[2]),d:n(p[3])}})};
+  const u=location.origin+location.pathname+'#panel='+b64e(d);$('#m-o').textContent=u;copy(u)}}
+/* notifications */
+function notify5(force){if(!STORE5('nt',false)||!('Notification' in window)||Notification.permission!=='granted')return;const today=new Date().toDateString();if(!force&&STORE5('ntd','')===today)return;SET5('ntd',today);
+ try{new Notification('پیشنهاد امروز MRB',{body:`${od.fa} با ۱۰٪ تخفیف تا آخر امروز · کد OFF24`,icon:'icon-192.png'})}catch(e){}
+ store.get('mrb_contracts',[]).forEach(c=>{if(!c.end)return;const left=Math.ceil((new Date(c.end)-Date.now())/864e5);if(left>0&&left<=7)try{new Notification('یادآور تمدید قرارداد',{body:`${fa(left)} روز تا پایان قرارداد ${c.id} مونده`,icon:'icon-192.png'})}catch(e){}})}
+setTimeout(()=>notify5(false),4000);
+
+/* favorites heart on media/partner cards */
+const addHearts=()=>$$('.pc2').forEach(c=>{if(c.querySelector('.fav5'))return;const b=c.querySelector('[data-add],[data-ct]');if(!b)return;const id=(b.dataset.add||'').replace('pk:','')||b.dataset.ct;if(!PK.find(x=>x.id===id))return;c.insertAdjacentHTML('beforeend',`<button class="fav5${STORE5('fav',[]).includes(id)?' on':''}" data-fav="${id}" aria-label="ذخیره">♥</button>`)});
+new MutationObserver(addHearts).observe(document.body,{childList:true,subtree:true});addHearts();
+
+/* ===================== STUDIO ===================== */
+const STT=[['cover','کاور ریلز'],['story','قالب استوری'],['crop','کراپ ۹:۱۶'],['vtext','متن روی ویدیو']];let stk='cover';
+const fileImg=f=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.src=URL.createObjectURL(f)});
+function drawCover(cv,o){const x=cv.getContext('2d'),W=1080,H=1920;cv.width=W;cv.height=H;x.fillStyle=o.bg||'#16171c';x.fillRect(0,0,W,H);
+ if(o.img){const s=Math.max(W/o.img.width,H/o.img.height)*(o.z||1),w=o.img.width*s,h=o.img.height*s;x.drawImage(o.img,(W-w)/2+(o.dx||0),(H-h)/2+(o.dy||0),w,h)}
+ x.textAlign='center';x.direction='rtl';const wrap=(t,y,size,col,font)=>{x.font=`${font||900} ${size}px Vazirmatn,Lalezar,Tahoma`;x.fillStyle=col;const words=t.split(' ');let line='',ly=y;const out=[];words.forEach(w=>{const tt=line?line+' '+w:w;if(x.measureText(tt).width>W-140){out.push(line);line=w}else line=tt});out.push(line);out.forEach(l=>{x.fillText(l,W/2,ly);ly+=size*1.25});return ly};
+ return{x,W,H,wrap}}
+function studio(){$('#st-t').innerHTML=STT.map(([k,n])=>`<button data-st="${k}" class="${k===stk?'on':''}">${n}</button>`).join('');const S=$('#st');
+ const up=`<label class="btn alt" style="width:100%;justify-content:center">انتخاب عکس<input type="file" accept="image/*" id="s-f" hidden></label>`,dl=`<button class="btn" style="width:100%;margin-top:8px" id="s-dl">دانلود PNG</button>`;
+ const inp='style="width:100%;padding:11px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;margin:6px 0"';
+ const dlc=(cv,name)=>cv.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;a.click()},'image/png');
+ if(stk==='cover'||stk==='story'){const st={img:null,ac:'#cfab64'};
+  S.innerHTML=`<div class="stg2"><canvas id="s-c" class="s-c"></canvas><div>${up}${stk==='cover'?`<input id="s-t" ${inp} placeholder="تیتر کاور" value="۳ اشتباه رایج"><input id="s-t2" ${inp} placeholder="زیرتیتر" value="که مشتری رو فراری می‌ده"><div class="fopts" id="s-y"><button data-y="0" class="on">نوار پایین</button><button data-y="1">وسط درشت</button><button data-y="2">برچسب بالا</button></div>`:`<div class="fopts" id="s-y"><button data-y="0" class="on">تخفیف</button><button data-y="1">محصول جدید</button><button data-y="2">نظرسنجی</button></div><input id="s-t" ${inp} placeholder="متن اصلی" value="۲۰٪ تخفیف"><input id="s-t2" ${inp} placeholder="متن دوم" value="فقط تا جمعه"><input id="s-t3" ${inp} placeholder="آیدی پیج" value="@mrb.studio13">`}
+  <div class="pals" id="s-a">${['#cfab64','#4cc9b5','#9d8cff','#f08a6c','#ffffff'].map((c,i)=>`<button data-c="${c}" style="background:${c}" class="${i?'':'on'}"></button>`).join('')}</div>${dl}</div></div>`;
+  let y=0;const render=()=>{const cv=$('#s-c'),{x,W,H,wrap}=drawCover(cv,{img:st.img}),t=$('#s-t').value,t2=$('#s-t2').value,a=st.ac;
+   if(stk==='cover'){if(y===0){const g=x.createLinearGradient(0,H*.55,0,H);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.85)');x.fillStyle=g;x.fillRect(0,H*.5,W,H*.5);x.fillStyle=a;x.fillRect(W/2-60,H-470,120,10);wrap(t,H-360,110,'#fff');wrap(t2,H-150,56,a,500)}
+    else if(y===1){x.fillStyle='rgba(0,0,0,.45)';x.fillRect(0,0,W,H);const ly=wrap(t,H/2-60,140,'#fff');wrap(t2,ly+20,60,a,500)}
+    else{x.fillStyle=a;x.beginPath();x.roundRect?x.roundRect(90,200,W-180,260,40):x.rect(90,200,W-180,260);x.fill();wrap(t,330,92,'#16171c');x.fillStyle='rgba(0,0,0,.6)';x.fillRect(0,H-260,W,260);wrap(t2,H-120,60,'#fff',500)}}
+   else{const t3=$('#s-t3').value;x.fillStyle='rgba(0,0,0,.35)';x.fillRect(0,0,W,H);
+    if(y===0){x.fillStyle=a;x.beginPath();x.arc(W/2,H/2-120,330,0,7);x.fill();wrap(t,H/2-110,150,'#16171c');wrap(t2,H/2+330,70,'#fff',500)}
+    else if(y===1){x.fillStyle=a;x.fillRect(0,260,W,180);wrap('محصول جدید',380,90,'#16171c');wrap(t,H-420,110,'#fff');wrap(t2,H-260,60,a,500)}
+    else{wrap(t,420,96,'#fff');[[t2||'آره',H/2-60],['نه',H/2+200]].forEach(([s,yy],i)=>{x.fillStyle=i?'rgba(255,255,255,.9)':a;x.fillRect(160,yy-130,W-320,190);wrap(s,yy,70,'#16171c')})}
+    x.font='500 46px Vazirmatn,Tahoma';x.fillStyle='#fff';x.fillText(t3,W/2,H-90)}};
+  S.oninput=render;S.onclick=e=>{const b=e.target.closest('[data-y]');if(b){y=+b.dataset.y;$$('#s-y button').forEach(z=>z.classList.toggle('on',z===b));render()}const c=e.target.closest('[data-c]');if(c){st.ac=c.dataset.c;$$('#s-a button').forEach(z=>z.classList.toggle('on',z===c));render()}};
+  $('#s-f').onchange=async e=>{if(e.target.files[0]){st.img=await fileImg(e.target.files[0]);render()}};$('#s-dl').onclick=()=>dlc($('#s-c'),stk==='cover'?'mrb-cover.png':'mrb-story.png');render()}
+ else if(stk==='crop'){const st={img:null,z:1,dx:0,dy:0};S.innerHTML=`<div class="stg2"><canvas id="s-c" class="s-c" style="touch-action:none;cursor:grab"></canvas><div>${up}<label class="mut" style="font-size:13px">بزرگ‌نمایی</label><input type="range" id="s-z" min="1" max="3" step=".01" value="1" style="width:100%"><p class="mut" style="font-size:13px">عکس رو با انگشت جابه‌جا کن تا قاب ۹:۱۶ درست بشه.</p>${dl}</div></div>`;
+  const render=()=>drawCover($('#s-c'),st);const cv=$('#s-c');let dn=null;cv.onpointerdown=e=>{dn=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId)};cv.onpointermove=e=>{if(!dn)return;const k=1080/cv.getBoundingClientRect().width;st.dx+=(e.clientX-dn[0])*k;st.dy+=(e.clientY-dn[1])*k;dn=[e.clientX,e.clientY];render()};cv.onpointerup=()=>dn=null;
+  $('#s-z').oninput=e=>{st.z=+e.target.value;render()};$('#s-f').onchange=async e=>{if(e.target.files[0]){st.img=await fileImg(e.target.files[0]);st.dx=st.dy=0;render()}};$('#s-dl').onclick=()=>dlc(cv,'mrb-9x16.png');render()}
+ else{S.innerHTML=`<div class="stg2"><canvas id="s-c" class="s-c"></canvas><div><label class="btn alt" style="width:100%;justify-content:center">انتخاب ویدیو<input type="file" accept="video/*" id="s-v" hidden></label><input id="s-t" ${inp} placeholder="متن روی ویدیو" value="صبر کن تا آخرش…"><div class="fopts" id="s-p"><button data-p="0">بالا</button><button data-p="1">وسط</button><button data-p="2" class="on">پایین</button></div><label class="mut" style="font-size:13px">اندازه‌ی متن</label><input type="range" id="s-sz" min="40" max="140" value="80" style="width:100%"><button class="btn" style="width:100%;margin-top:8px" id="s-r">ساخت ویدیو با متن</button><div class="mut" id="s-st" style="font-size:13px;margin-top:6px">ویدیو کامل پخش می‌شه و همزمان ضبط می‌شه.</div></div></div>`;
+  const v=document.createElement('video');v.playsInline=true;v.crossOrigin='anonymous';let pos=2,raf;const cv=$('#s-c');
+  const frame=()=>{const {x,W,H,wrap}=drawCover(cv,{});if(v.videoWidth){const s=Math.max(W/v.videoWidth,H/v.videoHeight),w=v.videoWidth*s,h=v.videoHeight*s;x.drawImage(v,(W-w)/2,(H-h)/2,w,h)}
+   const sz=+$('#s-sz').value,t=$('#s-t').value,yy=[260,H/2,H-330][pos];x.font=`900 ${sz}px Vazirmatn,Tahoma`;const tw=Math.min(W-80,x.measureText(t).width+80);x.fillStyle='rgba(0,0,0,.55)';x.fillRect((W-tw)/2,yy-sz*1.05,tw,sz*1.5);wrap(t,yy,sz,'#fff')};
+  const loop=()=>{frame();raf=requestAnimationFrame(loop)};
+  $('#s-v').onchange=e=>{const f=e.target.files[0];if(!f)return;v.src=URL.createObjectURL(f);v.muted=true;v.onloadeddata=()=>{v.currentTime=.1;setTimeout(frame,200)}};
+  S.oninput=frame;S.onclick=e=>{const b=e.target.closest('[data-p]');if(b){pos=+b.dataset.p;$$('#s-p button').forEach(z=>z.classList.toggle('on',z===b));frame()}};
+  $('#s-r').onclick=async()=>{if(!v.src){toast('اول ویدیو رو انتخاب کن');return}if(!cv.captureStream||!window.MediaRecorder){toast('این مرورگر ضبط ویدیو نداره');return}
+   const cs=cv.captureStream(30);try{const a=actx(),src=a.createMediaElementSource(v),dst=a.createMediaStreamDestination();src.connect(dst);src.connect(a.destination);dst.stream.getAudioTracks().forEach(t=>cs.addTrack(t));v.muted=false}catch(e){}
+   const mt=['video/mp4','video/webm;codecs=vp8,opus','video/webm'].find(t=>MediaRecorder.isTypeSupported(t))||'';const rec=new MediaRecorder(cs,mt?{mimeType:mt,videoBitsPerSecond:4e6}:{}),ch=[];rec.ondataavailable=e=>e.data.size&&ch.push(e.data);
+   rec.onstop=()=>{cancelAnimationFrame(raf);const b=new Blob(ch,{type:rec.mimeType||'video/webm'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='mrb-text.'+(b.type.includes('mp4')?'mp4':'webm');a.click();$('#s-st').textContent='ویدیو ساخته و دانلود شد ✓'};
+   v.currentTime=0;v.onended=()=>rec.state==='recording'&&rec.stop();rec.start(500);loop();await v.play();$('#s-st').textContent='در حال ساخت… تا آخر ویدیو صبر کن'}}}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-st]');if(b){stk=b.dataset.st;studio()}});
+
+/* ===================== HUB ===================== */
+const QL=[['هوک یعنی چی؟',['آهنگ ویدیو','۳ ثانیه‌ی اول که مخاطب رو نگه می‌داره','کپشن پایین پست','هشتگ اصلی'],1],['بهترین نسبت ریلز؟',['۱:۱','۱۶:۹','۹:۱۶','۴:۵'],2],['کدوم برای الگوریتم مهم‌تره؟',['تعداد هشتگ','مدت تماشا و اشتراک','فیلتر رنگی','طول کپشن'],1],['بیو خوب چی داره؟',['فقط اسم','شعر قشنگ','کار تو + برای کی + دعوت به اقدام','لیست همه‌ی محصولات'],2],['بهترین نور مجانی؟',['لامپ سقفی زرد','پشت به پنجره','رو به پنجره','نور موبایل'],2],['استوری با استیکر سؤال چی کار می‌کنه؟',['پیج رو کند می‌کنه','تعامل رو بالا می‌بره','فالوور رو کم می‌کنه','هیچی'],1],['چند تا هشتگ معقوله؟',['۳ تا ۵ مرتبط','۳۰ تا','هیچی','۱۰۰ تا'],0],['ریلز رو با چی شروع نکنیم؟',['سؤال','عدد','لوگو و «سلام»','حرکت غیرمنتظره'],2],['کپشن خوب آخرش چی داره؟',['دعوت به اقدام','لیست هشتگ ۳۰تایی','شماره کارت','هیچی'],0],['هایلایت‌ها برای چی‌ان؟',['تزئین','جواب سؤال‌های تکراری و معرفی','آرشیو عکس شخصی','هیچی'],1]];
+const QG=[['ریلز ایده‌آل برای فروش چند ثانیه‌ست؟',['۲ ثانیه','۱۵ تا ۳۰ ثانیه','۵ دقیقه','۱۰ دقیقه'],1],['«Save» زیاد یعنی چی؟',['محتوا ارزشمند بوده','پیج هک شده','مخاطب ناراحته','هیچی'],0],['زمان طلایی جواب دادن به کامنت‌ها؟',['یه هفته بعد','یه ساعت اول بعد پست','هیچ‌وقت','فقط آخر ماه'],1],['کدوم بیشتر اعتماد می‌سازه؟',['عکس استوک','ویدیوی رضایت مشتری واقعی','فالوور خریدنی','لایک خریدنی'],1],['B-Roll یعنی؟',['شات‌های تکمیلی کنار شات اصلی','یه فیلتر','یه نوع میکروفون','آهنگ پس‌زمینه'],0],['برای عکس محصول بهترین پس‌زمینه؟',['شلوغ و رنگی','ساده و یکدست','آینه','تاریک مطلق'],1],['CTA مخفف چیه؟',['دعوت به اقدام','کاور تصویری','کد تخفیف','کپشن طولانی'],0],['ترند صوتی به چه درد می‌خوره؟',['دیده‌شدن بیشتر ریلز','کم شدن فالوور','حذف پیج','هیچی'],0],['بهترین روز برای تست زمان پست؟',['همیشه یه ساعت ثابت بدون تست','با اینسایت پیج خودت','ساعت ۴ صبح','فقط جمعه‌ها'],1],['کاور یکدست ریلزها چه فایده‌ای داره؟',['پیج حرفه‌ای‌تر دیده می‌شه','ریلز پخش نمی‌شه','فالوور کم می‌شه','هیچی'],0],['اولین قدم قبل از فیلم‌برداری؟',['خرید دوربین گرون','نوشتن سناریو و هوک','ادیت','پست کردن'],1],['چرا زیرنویس مهمه؟',['خیلی‌ها بی‌صدا تماشا می‌کنن','الگوریتم زیرنویس رو حذف می‌کنه','فقط تزئینه','لازم نیست'],0]];
+const HBT=[['level','آزمون سطح'],['show','گیم‌شو'],['poll','نظرسنجی هفته'],['vote','ریلز بعدی'],['contest','مسابقه‌ی ماه'],['wall','دیوار پیام']];let hbk='level';
+function quiz(bank,opt){const H=$('#hb');let i=0,sc=0,tm,left=15,used=false;
+ const q=()=>{if(i>=bank.length)return end();const [t,o,c]=bank[i];left=15;H.innerHTML=`<div class="row" style="justify-content:space-between"><b>سؤال ${fa(i+1)} از ${fa(bank.length)}</b>${opt.timer?`<span class="clk" id="qt">${fa(left)}</span>`:''}</div><div class="bar5"><i style="width:${i/bank.length*100}%"></i></div><h3 style="margin:12px 0">${t}</h3><div class="qo">${o.map((x,k)=>`<button data-q="${k}">${x}</button>`).join('')}</div>${opt.timer?`<button class="btn alt sm" id="q50" ${used?'disabled':''}>۵۰/۵۰</button>`:''}`;
+  if(opt.timer){clearInterval(tm);tm=setInterval(()=>{left--;const e=$('#qt');if(e)e.textContent=fa(left);if(left<=0){clearInterval(tm);i++;q()}},1000);const b=$('#q50');if(b)b.onclick=()=>{used=true;b.disabled=true;let r=0;$$('.qo button').forEach((x,k)=>{if(k!==c&&r<2){x.disabled=true;x.style.opacity=.3;r++}})}}
+  H.querySelector('.qo').onclick=e=>{const b=e.target.closest('[data-q]');if(!b||b.disabled)return;clearInterval(tm);const ok=+b.dataset.q===c;if(ok)sc++;b.classList.add(ok?'ok5':'no5');if(!ok)H.querySelectorAll('.qo button')[c].classList.add('ok5');try{ok?sfx.ok():sfx.bad()}catch(e){}setTimeout(()=>{i++;q()},800)}};
+ const end=()=>{clearInterval(tm);H.innerHTML=opt.end(sc,bank.length)+`<div class="rowb"><button class="btn alt" id="qa">دوباره</button></div>`;$('#qa').onclick=()=>quiz(bank,opt);try{sfx.win()}catch(e){}};q()}
+function hub(){$('#hb-t').innerHTML=HBT.map(([k,n])=>`<button data-hb="${k}" class="${k===hbk?'on':''}">${n}</button>`).join('');const H=$('#hb');
+ if(hbk==='level'){H.innerHTML=`<h3 style="margin-top:0">سطح اینستاگرامت چنده؟</h3><p class="mut">۱۰ سؤال ۴ گزینه‌ای؛ آخرش سطحت و پکیج مناسبت رو می‌گیم.</p><button class="btn" id="qs">شروع آزمون</button>`;$('#qs').onclick=()=>quiz(QL,{end:(s,n)=>{const L=s>=8?['حرفه‌ای','premium','پیجت آماده‌ی رشد سریعه؛ یه همراه حرفه‌ای لازم داری.']:s>=5?['متوسط','pro','اصول رو بلدی؛ با سناریو و اجرای حرفه‌ای جهش می‌کنی.']:['مبتدی','start','از پایه شروع کن؛ اول بیو، هوک و نظم.'];const p=PK.find(x=>x.id===L[1]);try{addXP(20,'آزمون سطح')}catch(e){}return`<div style="text-align:center"><div class="clk" style="font-size:44px">${fa(s)}/${fa(n)}</div><h3>سطح تو: <span class="gtxt">${L[0]}</span></h3><p class="mut">${L[2]}</p><div class="ok">پکیج پیشنهادی: <b>${p.fa}</b> · ${toman(pkPrice(p))}</div><div class="rowb"><button class="btn" data-add="pk:${p.id}">افزودن به سفارش</button></div></div>`}})}
+ else if(hbk==='show'){H.innerHTML=`<h3 style="margin-top:0">گیم‌شو MRB</h3><p class="mut">۱۲ سؤال، هر کدوم ۱۵ ثانیه، یه بار کمک ۵۰/۵۰. ۹ تا درست = کد ۱۵٪ تخفیف!</p><button class="btn" id="qs">شروع بازی</button>`;$('#qs').onclick=()=>quiz(QG,{timer:1,end:(s,n)=>{CONFIG.codes.SHOW15={pct:15,label:'جایزه‌ی گیم‌شو'};return`<div style="text-align:center"><div class="clk" style="font-size:44px">${fa(s)}/${fa(n)}</div>${s>=9?`<h3>بردی! 🏆</h3><div class="prize">کد ۱۵٪ تخفیف: <b class="m">SHOW15</b></div>`:`<h3>${s>=6?'خیلی نزدیک بودی!':'دوباره امتحان کن'}</h3><p class="mut">برای جایزه حداقل ۹ تا درست لازمه.</p>`}</div>`}})}
+ else if(hbk==='poll'||hbk==='vote'){const c=hbk==='poll'?V5.poll:{id:V5.vote.id,q:'ریلز بعدی MRB درباره‌ی چی باشه؟',o:V5.vote.o},my=STORE5('pv_'+c.id,null);
+  H.innerHTML=`<h3 style="margin-top:0">${c.q}</h3><div class="qo">${c.o.map((x,k)=>`<button data-pv="${k}" class="${my===k?'ok5':''}">${x}</button>`).join('')}</div><p class="mut" style="font-size:13px">${my!==null?'رأیت ثبت شد ✓ نتیجه رو آخر هفته توی استوری MRB اعلام می‌کنیم.':'رأیت برای MRB ارسال می‌شه؛ نتیجه آخر هفته توی استوری.'}</p>`;
+  H.querySelector('.qo').onclick=e=>{const b=e.target.closest('[data-pv]');if(!b||my!==null)return;SET5('pv_'+c.id,+b.dataset.pv);bale5(`🗳 رأی ${hbk==='poll'?'نظرسنجی':'ریلز بعدی'}: ${c.o[+b.dataset.pv]}`);hub()}}
+ else if(hbk==='contest'){const C=V5.contest,d=Math.max(0,Math.ceil((new Date(C.end)-Date.now())/864e5));H.innerHTML=`<span class="gbadge">${fa(d)} روز مونده</span><h3>${C.t}</h3><p class="mut">${C.d}</p><input id="ct5" placeholder="اسم و آیدی پیج" style="width:100%;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit"><textarea id="ct6" rows="3" placeholder="جواب تو" style="width:100%;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;margin-top:8px"></textarea><button class="btn" style="width:100%;margin-top:8px" id="ct7">ثبت در مسابقه</button>`;
+  $('#ct7').onclick=()=>{const a=$('#ct5').value.trim(),b=$('#ct6').value.trim();if(!a||!b){toast('اسم و جوابت رو بنویس');return}send5(`🏆 ${C.t}\n👤 ${a}\n${b}`,'شرکتت در مسابقه ثبت شد ✓')}}
+ else{H.innerHTML=`<h3 style="margin-top:0">دیوار پیام</h3><div class="wall">${V5.wall.map(w=>`<div><b>${esc(w.n)}</b><p>${esc(w.t)}</p></div>`).join('')||'<div class="mut">اولین پیام دیوار مال تو باشه! پیام‌ها بعد از تأیید MRB اینجا میان.</div>'}</div><input id="w1" placeholder="اسمت" style="width:100%;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;margin-top:12px"><textarea id="w2" rows="2" maxlength="200" placeholder="پیامت به MRB (حداکثر ۲۰۰ حرف)" style="width:100%;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;margin-top:8px"></textarea><button class="btn" style="width:100%;margin-top:8px" id="w3">ارسال برای دیوار</button>`;
+  $('#w3').onclick=()=>{const a=$('#w1').value.trim(),b=$('#w2').value.trim();if(!a||!b){toast('اسم و پیامت رو بنویس');return}send5(`🧱 پیام دیوار\n👤 ${a}\n${b}`,'پیامت ارسال شد؛ بعد از تأیید روی دیوار میاد ✓')}}}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-hb]');if(b){hbk=b.dataset.hb;hub()}});
+
+/* ===================== TEAM ===================== */
+const TMT=[['room','اتاق کنترل'],['team','تیم'],['gear','تجهیزات'],['bts','پشت صحنه'],['mag','مجله'],['collab','همکاری بلاگر']];let tmk='room',rcT=null;
+function team(){$('#tm-t').innerHTML=TMT.map(([k,n])=>`<button data-tm="${k}" class="${k===tmk?'on':''}">${n}</button>`).join('');const T=$('#tm');clearInterval(rcT);
+ if(tmk==='room'){T.innerHTML=`<div class="room film"><div class="row" style="justify-content:space-between"><span class="recb" style="position:static">● LIVE</span><b class="m" id="rclk"></b></div><h3 style="margin:10px 0">پروژه‌های در حال ساخت</h3>${V5.projects.map(p=>`<div class="prj"><div class="row" style="justify-content:space-between"><b>${esc(p.c)}</b><small class="mut">${esc(p.s)}</small></div><div class="mut" style="font-size:13px">${esc(p.t)}</div><div class="bar5"><i style="width:${p.p}%"></i></div><small>${fa(p.p)}٪</small></div>`).join('')}</div>`;
+  const tk=()=>{const e=$('#rclk');if(e)e.textContent=new Date().toLocaleTimeString('fa-IR')};tk();rcT=setInterval(tk,1000)}
+ else if(tmk==='team')T.innerHTML=`<div class="phgrid">${V5.team.map(m=>`<div class="pc2 m-combo"><div class="av5">${esc(m.n[0])}</div><h3>${esc(m.n)}</h3><div class="gold" style="font-size:14px">${esc(m.r)}</div><div class="mut" style="font-size:14px">${esc(m.t)}</div>${m.ig?`<a class="btn alt sm" href="https://instagram.com/${esc(m.ig)}">@${esc(m.ig)}</a>`:''}</div>`).join('')}<div class="pc2 m-story" style="justify-content:center;text-align:center"><h3>جای تو اینجا خالیه</h3><div class="mut" style="font-size:14px">فیلم‌بردار، تدوینگر یا عکاس هستی؟</div><button class="btn alt sm" data-tm="collab">همکاری با MRB</button></div></div>`;
+ else if(tmk==='gear')T.innerHTML=`<div class="gear">${V5.gear.map(([i,n,d])=>`<div><i>${i}</i><b>${n}</b><small>${d}</small></div>`).join('')}</div>`;
+ else if(tmk==='bts'){const imgs=V5.bts.length?V5.bts:['img/start.jpg','img/pro.jpg'];T.innerHTML=`<div class="btsw">${imgs.map((s,i)=>`<figure class="film"><img src="${esc(s)}" alt="پشت صحنه" loading="lazy"><span class="recb">● REC</span></figure>`).join('')}</div><p class="mut" style="font-size:13px">عکس‌های پشت صحنه‌ی بیشتر به‌زودی.</p>`}
+ else if(tmk==='mag'){const M=V5.mag[0];T.innerHTML=`<div class="mag"><div class="mh"><small>مجله‌ی MRB · شماره‌ی ${M.no}</small><h3>${M.m}</h3></div>${M.a.map(([h,t],i)=>`<article><b><span class="gold">${fa(i+1)}.</span> ${h}</b><p>${t}</p></article>`).join('')}</div>`}
+ else{T.innerHTML=`<div class="card ctcard"><h3 style="margin-top:0">همکاری با MRB</h3><p class="mut" style="font-size:14px">بلاگر، فیلم‌بردار، عکاس یا تدوینگری؟ فرم رو پر کن.</p><div class="fopts" id="cl-t"><button class="on" data-t="بلاگر">بلاگر</button><button data-t="فیلم‌بردار">فیلم‌بردار</button><button data-t="عکاس">عکاس</button><button data-t="تدوینگر">تدوینگر</button></div><label>اسم</label><input id="cl-n"><label>آیدی پیج</label><input id="cl-i" dir="ltr"><label>تعداد فالوور (برای بلاگرها)</label><input id="cl-f" inputmode="numeric"><label>شماره موبایل</label><input id="cl-p" dir="ltr" inputmode="tel"><label>یه کم از خودت بگو</label><input id="cl-d"><button class="btn" style="width:100%" id="cl-g">ارسال درخواست</button></div>`;let ty='بلاگر';
+  $('#cl-t').onclick=e=>{const b=e.target.closest('[data-t]');if(b){ty=b.dataset.t;$$('#cl-t button').forEach(x=>x.classList.toggle('on',x===b))}};
+  $('#cl-g').onclick=()=>{const v=id=>$('#'+id).value.trim();if(!v('cl-n')||!v('cl-p')){toast('اسم و شماره رو بنویس');return}send5(`🤝 درخواست همکاری (${ty})\n👤 ${v('cl-n')}\n📷 ${v('cl-i')}\n👥 ${v('cl-f')}\n📞 ${v('cl-p')}\n${v('cl-d')}`,'درخواستت ارسال شد ✓')}}}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-tm]');if(b){tmk=b.dataset.tm;team()}});
+
+/* init on route */
+const oldRoute=route;
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h==='panel')drawPanel();if(h==='studio')studio();if(h==='hub')hub();if(h==='team')team()});
+drawPanel();studio();hub();team();
 }
 
 addEventListener('hashchange',route);
