@@ -2,6 +2,13 @@
 <html lang="fa" dir="rtl">
 <head>
 <script>/* داده‌های قابل ویرایش از پنل مدیریت */window.MRB_DATA=null;try{var x=new XMLHttpRequest();x.open('GET','data.json?v='+Date.now(),false);x.send();if(x.status===200)window.MRB_DATA=JSON.parse(x.responseText)}catch(e){}</script>
+<script>/* اتصال به سرور MRB (Cloudflare) برای آمار، سفارش‌ها و پنل مدیریت */
+window.MRBAPI=(()=>{const B='https://mrb-bot.mehrbodkhodadi375.workers.dev';let vid='x';try{vid=localStorage.getItem('mrb_vid')||Math.random().toString(36).slice(2,12);localStorage.setItem('mrb_vid',vid)}catch(e){}
+const post=(p,body,ms)=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),ms||9000);return fetch(B+p,{method:'POST',body,signal:c.signal}).then(r=>r.json()).catch(()=>({ok:false})).finally(()=>clearTimeout(t))};
+return{base:B,hit(){try{navigator.sendBeacon(B+'/api/hit',JSON.stringify({p:location.pathname+location.hash,r:document.referrer,v:vid}))}catch(e){}},
+async event(e){const r=await post('/api/event',JSON.stringify(e));return r.ok?r.id:null},
+async upload(id,kind,blob,name){if(!id||!blob)return false;const f=new FormData();f.append('id',id);f.append('kind',kind);f.append('file',blob,name||kind);const r=await post('/api/upload',f,90000);return!!r.ok}}})();
+addEventListener('load',()=>MRBAPI.hit());addEventListener('hashchange',()=>MRBAPI.hit());</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>MRB Studio | ام آر بی استودیو · اینستاگرام با هوش مصنوعی · ساری</title>
@@ -1239,6 +1246,7 @@ async function sendPay(o,text,amt,pts){const st=$('#pstat');
     await fetch(u+'/sendMessage',{method:'POST',mode:'no-cors',body:f1});
     const f2=new FormData();f2.append('chat_id',B.chat);f2.append('caption','🧾 رسید سفارش '+o.oid+' · '+toman(amt));f2.append('photo',PAYFILE,'receipt-'+o.oid+'.jpg');
     await fetch(u+'/sendPhoto',{method:'POST',mode:'no-cors',body:f2});ok=true}catch(e){ok=false}}
+  {const a=await MRBAPI.upload(o.oid,'receipt',PAYFILE,'receipt-'+o.oid+'.jpg');ok=ok||a}
   try{const L=store.get('mrb_myorders',[]);L.unshift({oid:o.oid,items:o.items,tot:o.tot,paid:amt,t:Date.now()});store.set('mrb_myorders',L.slice(0,20))}catch(e){}
   if(ok){btn.textContent='✅ رسید ثبت شد';st.innerHTML=`<div class="thanks"><div style="font-size:40px">🎉</div><h3>رسید و سفارشت برای ما ارسال شد!</h3><p class="mut">کد پیگیری: <b class="gold m">${o.oid}</b><br>بعد از بررسی پرداخت، سفارشت رو تحویل می‌دیم و با شماره‌ای که دادی باهات در تماس هستیم.</p>
      <div class="prize" style="margin-top:8px">🎁 هدیه‌ی خرید بعدیت: ${esc(CONFIG.thanksText)}<br><b class="m">${CONFIG.thanksCode}</b></div><p style="margin-top:10px">⭐ با این خرید <b class="gold">${fa(pts)}</b> امتیاز وفاداری می‌گیری.</p></div>`;
@@ -1287,6 +1295,7 @@ $('#form').addEventListener('submit',e=>{e.preventDefault();const v=id=>$('#'+id
   const giftLines=cart.filter(k=>k.startsWith('gf:')).map(k=>{const g=gifts[k.split(':')[2]]||{};return`🎁 کارت هدیه ${k.split(':')[2]} · از: ${g.from||'-'} · برای: ${g.to||'-'}${g.msg?' · پیام: '+g.msg:''}`});
   orderText=`سفارش MRB · کد پیگیری: ${oid}\n${flashOn()&&CONFIG.flash.gift?CONFIG.flash.gift+' (بعد از پرداخت توی دایرکت برات فرستاده می‌شه)\n':''}${cart.map(k=>{const it=itemOf(k);return`— ${it.n} (${toman(it.p)})`}).join('\n')}\nجمع کل: ${toman(tot0)}${cd?`\n🎉 ${cd.label} (${fa(cd.pct)}٪): −${toman(tot0-tot)}\nمبلغ قابل پرداخت: ${toman(tot)}`:''}${flashOn()?`\n${CONFIG.flash.title}: ${fa(CONFIG.flash.pct)}٪ تخفیف پکیج‌ها اعمال شده`:''}${code?`\nکد تخفیف: ${code}${valid.includes(code)?' ✓':' (نامعتبر)'}`:''}${ref?`\nکد معرف: ${ref}${refOK?` ✓ (${fa(CONFIG.referral.pct)}٪ تخفیف برای هر دو نفر)`:' (نامعتبر)'}`:''}${inst?`\nنحوه‌ی پرداخت: ${fa(CONFIG.inst.months)} قسط\n${instPlan(tot).map(x=>`  قسط ${fa(x.i+1)} (${x.date}): ${toman(x.amt)}`).join('\n')}`:'\nنحوه‌ی پرداخت: پیش‌پرداخت طبق قرارداد'}${giftLines.length?'\n'+giftLines.join('\n'):''}\nنام: ${v('f-name')}\nکسب‌وکار: ${v('f-biz')}\nتماس: ${v('f-phone')}${v('f-note')?'\nتوضیحات: '+v('f-note'):''}\nامتیاز وفاداری این خرید: ${fa(pts)}\nشرایط قرارداد همکاری را خواندم و قبول دارم.\nتاریخ: ${new Date().toLocaleDateString('fa-IR')}`;
   lastOrder={name:v('f-name'),biz:v('f-biz'),items:cart.map(k=>itemOf(k).n),tot,inst,oid};
+  MRBAPI.event({id:oid,type:'order',name:v('f-name'),phone:v('f-phone'),title:lastOrder.items.join('، '),amount:tot,data:{biz:v('f-biz'),text:orderText}});
   $('#out').textContent=orderText;showPay(lastOrder,orderText,pts);return;
   $('#thanks').innerHTML=`<div class="thanks"><div style="font-size:40px">🙏</div><h3>ممنون که MRB رو انتخاب کردی!</h3><p class="mut">۱) متن سفارش رو کپی کن ۲) مبلغ رو کارت‌به‌کارت کن ۳) متن و عکس رسید رو دایرکت یا تلگرام بفرست.</p>
    <div class="prize" style="margin-top:8px">🎁 هدیه‌ی خرید بعدیت: ${esc(CONFIG.thanksText)}<br><b class="m">${CONFIG.thanksCode}</b><br><button class="btn y sm" style="margin-top:8px" data-copy="${CONFIG.thanksCode}">کپی کد</button></div>
@@ -1938,6 +1947,7 @@ async function finish(){const c=cur(),d=CT.d,B=$('#ctbody'),when=jdate(new Date(
    const f1=new FormData();f1.append('chat_id',Bc.chat);f1.append('text',msg);await fetch(u+'/sendMessage',{method:'POST',mode:'no-cors',body:f1});
    const f2=new FormData();f2.append('chat_id',Bc.chat);f2.append('caption','📄 متن و امضای قرارداد '+id);f2.append('document',hb,id+'.html');await fetch(u+'/sendDocument',{method:'POST',mode:'no-cors',body:f2});
    const f3=new FormData();f3.append('chat_id',Bc.chat);f3.append('caption','🎥 ویدیوی تأیید '+id);f3.append('video',CT.vid,id+'-video.'+ext);await fetch(u+'/sendVideo',{method:'POST',mode:'no-cors',body:f3});ok=true}catch(e){ok=false}}
+  {const eid=await MRBAPI.event({id,type:'contract',name:d.name,phone:d.phone,title:c.fa,amount:c.kind==='fixed'?amount(c,d):0,data:{biz:d.biz,ig:d.ig,city:d.city,months:d.months,hash:hash.slice(0,16),text:msg}});if(eid){const s1=await MRBAPI.upload(eid,'video',CT.vid,id+'-video.'+ext);try{await MRBAPI.upload(eid,'signature',await(await fetch(CT.sig)).blob(),'sign.png')}catch(e){}await MRBAPI.upload(eid,'contract',hb,id+'.html');ok=ok||s1}}
   if(ok){btn.textContent='✓ ارسال شد';$('#ct-st').innerHTML=`<div class="ok">قرارداد، امضا و ویدیو برای MRB ارسال شد. بعد از بررسی، تأیید نهایی رو از طریق شماره‌ای که دادی اعلام می‌کنیم. فایل قرارداد رو هم برای خودت دانلود کن.</div>`;try{sfx.win()}catch(e){}}
   else{btn.disabled=false;btn.textContent='ارسال برای MRB';try{copy(msg)}catch(e){}$('#ct-st').innerHTML=`<div class="card" style="padding:14px"><b>یه قدم آخر:</b><p class="mut" style="margin:6px 0">ارسال خودکار الان فعال نیست. خلاصه‌ی قرارداد کپی شد؛ «دانلود قرارداد» و «دانلود ویدیو» رو بزن و هر سه رو توی تلگرام یا دایرکت MRB بفرست.</p><div class="rowb"><a class="btn alt" href="https://ig.me/m/mrb.studio13">دایرکت اینستاگرام</a></div></div>`}}}
 CT.type=new URLSearchParams(location.search).get('ct')||'pro';drawCT();
@@ -1964,7 +1974,7 @@ CONFIG.codes.OFF24={pct:10,label:'پیشنهاد ۲۴ ساعته'};
 const XOV=(h)=>window.xov(h),X={realStats:(window.X5||{}).realStats||[]};
 const STORE5=(k,d)=>store.get('mrb5_'+k,d),SET5=(k,v)=>store.set('mrb5_'+k,v);
 async function bale5(text,blob,name,method,field){const B=CONFIG.bale||{};if(!B.token||!B.chat)return false;try{const u='https://tapi.bale.ai/bot'+B.token,f=new FormData();f.append('chat_id',B.chat);if(blob){f.append(field,blob,name);f.append('caption',text.slice(0,1000))}else f.append('text',text.slice(0,4000));await fetch(u+'/'+(method||'sendMessage'),{method:'POST',mode:'no-cors',body:f});return true}catch(e){return false}}
-async function send5(text,ok){const r=await bale5(text);if(r)toast(ok||'ارسال شد ✓');else{copy(text);toast('متن کپی شد؛ توی دایرکت یا بله بفرست')}return r}
+async function send5(text,ok){const ty=/^📅/.test(text)?'booking':/^🏆/.test(text)?'contest':/^🧱/.test(text)?'wall':/^🤝/.test(text)?'collab':/^(✅|✎)/.test(text)?'approval':'message';const ev=await MRBAPI.event({type:ty,title:text.split('\n')[0].slice(0,150),data:{text}});const r=(await bale5(text))||!!ev;if(r)toast(ok||'ارسال شد ✓');else{copy(text);toast('متن کپی شد؛ توی دایرکت یا بله بفرست')}return r}
 function printDoc(title,body){const w=window.open('','_blank');if(!w){toast('پاپ‌آپ بسته‌ست؛ اجازه بده');return}
  w.document.write(`<!DOCTYPE html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title}</title><style>body{font-family:Vazirmatn,Tahoma,sans-serif;max-width:780px;margin:24px auto;padding:0 18px;color:#1d1e24;line-height:1.9}h1{font-size:22px;margin:0 0 4px}table{width:100%;border-collapse:collapse;margin:12px 0}td,th{border:1px solid #ddd;padding:8px;text-align:right}th{background:#f4f1ea}.m{color:#777;font-size:13px}.tot{font-size:18px;font-weight:700}@media print{.np{display:none}}</style></head><body>${body}<p class="np"><button onclick="print()">چاپ / ذخیره‌ی PDF</button></p></body></html>`);w.document.close();setTimeout(()=>{try{w.print()}catch(e){}},600)}
 const jd=(d,o)=>{try{return new Intl.DateTimeFormat('fa-IR-u-ca-persian',o||{year:'numeric',month:'long',day:'numeric'}).format(d)}catch(e){return d.toLocaleDateString('fa-IR')}};
@@ -2067,7 +2077,7 @@ $('#fab5').onclick=()=>{const o=XOV(`<h3 style="margin:0 0 6px">تماس با MR
  let rec,ch=[],blob=null,tm;
  $('#vm-r').onclick=async()=>{try{const s=await navigator.mediaDevices.getUserMedia({audio:true});const mt=['audio/mp4','audio/webm'].find(t=>MediaRecorder.isTypeSupported(t))||'';rec=new MediaRecorder(s,mt?{mimeType:mt}:{});ch=[];rec.ondataavailable=e=>e.data.size&&ch.push(e.data);rec.onstop=()=>{s.getTracks().forEach(t=>t.stop());clearTimeout(tm);blob=new Blob(ch,{type:rec.mimeType||'audio/webm'});const a=$('#vm-a');a.src=URL.createObjectURL(blob);a.hidden=false;$('#vm-x').hidden=false;$('#vm-s').hidden=true;$('#vm-r').hidden=false;$('#vm-r').textContent='↺ ضبط دوباره'};rec.start();tm=setTimeout(()=>rec.state==='recording'&&rec.stop(),60000);$('#vm-r').hidden=true;$('#vm-s').hidden=false}catch(e){toast('میکروفون در دسترس نیست')}};
  $('#vm-s').onclick=()=>rec&&rec.state==='recording'&&rec.stop();
- $('#vm-x').onclick=async()=>{const ok=await bale5('🎙 پیام صوتی از سایت',blob,'voice.'+(blob.type.includes('mp4')?'m4a':'webm'),'sendAudio','audio');if(ok)toast('پیام صوتی ارسال شد ✓');else{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='voice-mrb.'+(blob.type.includes('mp4')?'m4a':'webm');a.click();toast('فایل دانلود شد؛ توی بله یا تلگرام بفرست')}};
+ $('#vm-x').onclick=async()=>{const eid=await MRBAPI.event({type:'voice',title:'پیام صوتی از سایت'}),up=eid?await MRBAPI.upload(eid,'voice',blob,'voice.'+(blob.type.includes('mp4')?'m4a':'webm')):false;const ok=up||await bale5('🎙 پیام صوتی از سایت',blob,'voice.'+(blob.type.includes('mp4')?'m4a':'webm'),'sendAudio','audio');if(ok)toast('پیام صوتی ارسال شد ✓');else{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='voice-mrb.'+(blob.type.includes('mp4')?'m4a':'webm');a.click();toast('فایل دانلود شد؛ توی بله یا تلگرام بفرست')}};
  drawBook($('#bk'))};
 
 /* ---------- booking ---------- */
